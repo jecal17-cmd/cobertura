@@ -1,0 +1,17 @@
+{
+  "appId": "com.bentevi.cobertura",
+  "appName": "Cobertura",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#1D1B45",
+    "allowMixedContent": false
+  },
+  "plugins": {
+    "SystemBars": {
+      "style": "DARK"
+    }
+  },
+  "server": {
+    "androidScheme": "https"
+  }
+}
