@@ -1,0 +1,20 @@
+/* Cores e fontes da Cobertura. Mude aqui para mudar o jogo inteiro. */
+@font-face{font-family:"Unbounded";src:url("../assets/fontes/titulo.woff2") format("woff2");font-weight:700}
+@font-face{font-family:"Sora Variable";src:url("../assets/fontes/texto.woff2") format("woff2");font-weight:100 800}
+:root{
+  --fonte:"Sora Variable",sans-serif; --fonte-titulo:"Unbounded",sans-serif; --peso-titulo:700; --aperto:-.04em;
+  --cenario:url("../assets/cenario.jpg"); --veu:rgb(29 27 69/.9); --fundo:#1d1b45;
+  --tinta:#f2eeff; --tinta2:#b9b1e6; --titulo:#fff1e2; --sombra-titulo:0 2px 18px rgb(20 16 60/.7);
+  --acento:#ff7466; --acento-tinta:#25143d; --botao2:#3b3580; --botao2-tinta:#f2eeff;
+  --cartao:#2c2862; --casa:#3f3987; --feito:#ffcf8a; --feito-tinta:#3a2146;
+  --tecla:#3b3580; --tecla-tinta:#fff; --dialogo:#2a265e; --ruim:#ff9385; --raio:18px; --marca-raio:3px;
+}
+#inicio h1{font-size:clamp(38px,12.4vw,60px)}
+.topo h1{font-size:19px}
+.tecla{height:72px}
+.ant{display:flex;align-items:center;justify-content:center;gap:4px;height:100%}
+.ant img{height:58px;max-width:none}
+.ant b{font-size:24px}
+.ponto{width:14px;height:14px;border-radius:50%;background:#b3a8ff}
+@media (max-height:640px){.tecla{height:58px}.ant img{height:46px}}
+#inicio header{padding-top:17vh}
