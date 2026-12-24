@@ -2,6 +2,7 @@
 
 ## Agora
 
+- [x] Tutorial jogável e primeiros níveis mais suaves
 - [ ] Testar com 5 a 10 pessoas (roteiro em [produto.md](produto.md))
 - [ ] Escolher qual dos três jogos segue
 

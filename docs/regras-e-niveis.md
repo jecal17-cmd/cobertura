@@ -25,9 +25,17 @@ O gerador resolve cada tabuleiro como uma pessoa resolveria: tenta avançar com 
 | Centro | 9 a 16 | 5×5 | 2 |
 | Metrópole | 17 a 24 | 6×6 | 2, e 3 nos dois últimos |
 
-Os dois primeiros níveis são escolhidos para ensinar, com pistas de sobra.
+## Começo suave
 
-Limite da medida: o programa enxerga todas as consequências de uma pista de uma vez, e gente não. Dois níveis de mesmo grau podem parecer bem diferentes para quem joga.
+O gerador enxerga de uma vez todas as consequências de uma pista. Gente não: um nível de grau 1 com poucas pistas obrigava a imaginar o tabuleiro inteiro. No nível 3, por exemplo, eram seis prédios com número; agora são oito.
+
+Por isso, `tools/suavizar.mjs` passa pelos capítulos de uma pista por vez (Bairro, níveis 1 a 8) com um segundo resolvedor, `tools/gente.mjs`, que olha um prédio por vez e pergunta quais linhas ainda podem mandar sinal até ele. Enquanto ele trava, entra mais uma pista. Os quatro primeiros níveis ganham ainda uma pista de folga. A solução não muda, e as dicas passam a seguir a ordem desse raciocínio. `npm test` confere que todos esses níveis saem assim.
+
+## Tutorial
+
+As aulas ficam em `src/aulas.js`. Cada uma ensina uma dedução num tabuleiro pequeno, na ordem em que o jogo precisa dela. `npm test` confere, contra todos os tabuleiros possíveis, que cada resposta pedida é a única que serve com o que está à vista, e que as aulas de cruzamento precisam mesmo das duas pistas.
+
+Limite da medida nos outros capítulos: o programa enxerga todas as consequências de uma pista de uma vez, e gente não. Dois níveis de mesmo grau podem parecer bem diferentes para quem joga.
 
 ## Garantia de solução única
 
@@ -38,6 +46,7 @@ O gerador compara o tabuleiro com todos os possíveis. Depois, `npm test` confer
 ```bash
 pip install numpy
 python3 tools/gerar_niveis.py src/niveis.js
+node tools/suavizar.mjs
 npm test
 ```
 

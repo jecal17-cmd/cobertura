@@ -4,7 +4,7 @@ Ache as antenas pelo sinal que chega em cada prédio.
 
 Protótipo jogável de um quebra-cabeça de lógica da Bentevi Apps. Regra fixa, dedução pura, sem chute: todo tabuleiro tem uma única solução.
 
-![Tela inicial e partida](docs/telas/telas.png)
+![Tela inicial, tutorial e partida](docs/telas/telas.png)
 
 ![Animação do jogo](docs/telas/animacao.gif)
 
@@ -15,6 +15,8 @@ Protótipo jogável de um quebra-cabeça de lógica da Bentevi Apps. Regra fixa,
 3. O número no prédio diz quantas antenas chegam até ele. Prédio nunca tem antena.
 
 O protótipo tem 24 níveis em 3 capítulos (4×4 a 6×6) e 60 desafios do dia. Há dica em dois toques (o primeiro mostra onde olhar, o segundo preenche), desfazer, som e salvamento automático no aparelho.
+
+Na primeira partida, o jogo ensina jogando: 4 aulas básicas e 1 mais adiante (cruzar dois prédios). Dá para pular, e o botão **Como jogar** reabre qualquer aula.
 
 ## Jogar agora
 
@@ -30,7 +32,7 @@ Precisa do [Node.js](https://nodejs.org) 22 ou mais novo.
 npm install
 npm run dev      # abre em http://localhost:8000 e remonta a cada mudança; recarregue a página
 npm run build    # gera dist/index.html
-npm test         # confere regras, níveis e solução única
+npm test         # confere regras, níveis, solução única e tutorial
 ```
 
 ## Onde fica cada coisa
@@ -41,18 +43,25 @@ src/
   android.js           extras do app Android
   jogo.js              ponto de partida: capítulos, lições, teclas, sons, demonstração
   textos.js            nome, chamada e regras exibidas
+  aulas.js             tutorial: tabuleiros e falas de cada aula
+  cena.js              o que se mexe na tela inicial
   tema.css             cores e fontes
   regras.js            as regras do jogo, sem nada de tela
   visual.js            desenho e animação do tabuleiro (canvas)
   niveis.js            níveis gerados; não edite à mão
-  base.js              telas, partida, dica, desfazer, salvamento
+  base.js              telas, partida, desfazer, salvamento
+  tutorial.js          conduz as aulas
+  tabuleiro.js         casas, teclas e escolha da dica, usados pela partida e pelo tutorial
+  abertura.js          liga a cena ao cenário da tela inicial
   quadro.js som.js estilo.css
 tools/
   montar.mjs           junta tudo em dist/index.html (ou em www/, para o app)
   gerar_niveis.py      gera e gradua os níveis
+  suavizar.mjs         põe pistas a mais nos primeiros capítulos
+  gente.mjs            resolve como um iniciante; é a régua do suavizar.mjs
   recortar.py          recorta a folha de sprites
   icones_android.py    ícone do app
-  testar_apk.mjs       instala o APK e joga uma partida
+  testar_apk.mjs       instala o APK por cima do anterior, faz o tutorial e joga uma partida
 android/               projeto do app Android
 tests/                 testes automáticos
 arte/                  imagens originais do Gemini
@@ -65,6 +74,7 @@ docs/                  produto, regras e níveis, arte, próximos passos
 |---|---|
 | Cores e fontes | src/tema.css |
 | Textos das regras e nome | src/textos.js |
+| Aulas do tutorial | src/aulas.js (o começo do arquivo explica cada campo) |
 | Lições e nomes dos capítulos | src/jogo.js |
 | Ritmo das ondas | `CICLO` e `SALTO` em src/visual.js |
 | Quais prédios aparecem | `PREDIOS` em src/visual.js |
