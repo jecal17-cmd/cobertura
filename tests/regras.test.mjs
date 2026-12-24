@@ -4,7 +4,8 @@ import { DIARIOS, NIVEIS } from "../src/niveis.js";
 import { alcance, conferir, distancia } from "../src/regras.js";
 
 // Conta soluções (para em 2) pondo uma antena por linha, em toda coluna livre e toda potência.
-function contar({ n, pistas }) {
+function contar({ n, pistas, dadas, solucao }) {
+  const pronta = (r) => dadas.find((j) => Math.floor(j / n) === r);
   const ps = Object.entries(pistas).map(([j, p]) => [+j, p]), soma = ps.map(() => 0), usadas = new Set();
   let achou = 0;
   (function rec(r) {
@@ -12,9 +13,10 @@ function contar({ n, pistas }) {
     if (r === n) { if (ps.every(([, p], i) => soma[i] === p)) achou++; return; }
     for (let c = 0; c < n; c++) {
       const j = r * n + c;
-      if (usadas.has(c) || pistas[j] !== undefined) continue;
+      if (usadas.has(c) || pistas[j] !== undefined || (pronta(r) ?? j) !== j) continue;
       usadas.add(c);
       for (let pot = 1; pot <= 3; pot++) {
+        if (pronta(r) === j && pot !== solucao[j]) continue;
         const pega = ps.map(([k]) => (distancia(n, j, k) <= pot ? 1 : 0));
         pega.forEach((x, i) => { soma[i] += x; });
         if (ps.every(([, p], i) => soma[i] <= p && soma[i] + (n - 1 - r) >= p)) rec(r + 1);
@@ -44,13 +46,6 @@ test("toda solução gravada passa nas regras", () => {
 
 test("cada nível tem uma única solução (busca independente do gerador)", () => {
   for (const [nome, nivel] of TODOS) assert.equal(contar(nivel), 1, nome);
-});
-
-test("as dicas apontam casas e pistas que existem", () => {
-  for (const [nome, nivel] of TODOS) for (const [casa, pistas] of nivel.dicas) {
-    assert.ok(casa >= 0 && casa < nivel.n ** 2, nome);
-    for (const p of pistas) assert.ok(nivel.pistas[p] !== undefined, nome);
-  }
 });
 
 test("nenhum nível se repete", () => {

@@ -2,6 +2,7 @@
 import { AULAS } from "./aulas.js";
 import { iniciar } from "./base.js";
 import { cena } from "./cena.js";
+import * as logica from "./logica.js";
 import { NIVEIS, DIARIOS } from "./niveis.js";
 import * as regras from "./regras.js";
 import { Visual, img, pronto } from "./visual.js";
@@ -11,22 +12,22 @@ const plural = (q, um, varios) => (q === 1 ? um : varios.replace("#", q));
 
 iniciar({
   id: "cobertura",
-  NIVEIS, DIARIOS, AULAS, regras, Visual, cena,
+  NIVEIS, DIARIOS, AULAS, regras, logica, Visual, cena,
   pronto: Promise.all([pronto, fontes]),
   anota: false,
   soPositivas: true,
   capitulos: [
     { nome: "Bairro", de: 0, ate: 7, texto: "Poucas antenas. Um prédio por vez resolve." },
-    { nome: "Centro", de: 8, ate: 15, texto: "Um prédio só não basta: cruze o sinal de dois." },
-    { nome: "Metrópole", de: 16, ate: 23, texto: "Seis antenas na cidade. No fim, três prédios de uma vez." },
+    { nome: "Centro", de: 8, ate: 15, texto: "Às vezes um prédio só não basta: cruze o sinal de dois." },
+    { nome: "Metrópole", de: 16, ate: 23, texto: "Seis antenas na cidade. Sempre há uma linha que dá para decidir." },
   ],
   licoes: {
-    0: "Comece pelo prédio 0: nenhuma antena chega nele. Marque com o ponto onde não pode haver antena.",
+    0: "Comece pela casa em destaque. Se travar, toque em Dica: ela mostra o porquê.",
     1: "Número alto quer dizer várias antenas por perto. Linha e coluna já usadas ficam escuras.",
-    2: "Toque num prédio para ver de onde vem cada sinal.",
+    2: "A antena com cadeado já vem pronta. Toque num prédio para ver de onde vem cada sinal.",
+    7: "Já sabe a casa, mas não a potência? Marque com o ponto o resto da linha e da coluna dela.",
     8: "Daqui em diante, compare dois prédios vizinhos: a diferença entre eles é a pista.",
     16: "Tabuleiro maior, seis antenas. Uma de potência 3 pode alcançar mais da metade da cidade.",
-    22: "Últimos dois: aqui é preciso cruzar três prédios ao mesmo tempo.",
   },
   textos: {
     comeco: "Toque numa quadra e escolha a potência da antena.",
@@ -39,11 +40,12 @@ iniciar({
     ...[1, 2, 3].map((v) => ({ v, nome: `Antena de potência ${v}`, html: `<span class="ant"><img src="${img["antena" + v].src}" alt=""><b>${v}</b></span>` })),
   ],
   atalho: (tecla) => (tecla >= "0" && tecla <= "3" ? +tecla : undefined),
+  palavras: { pista: "o prédio", pistas: "os prédios", peca: () => "a antena" },
   pistaTexto: (p) => String(p),
   valorTexto: (v) => (v === 0 ? "marcada como vazia" : `antena de potência ${v}`),
   lerCasa(nivel, v, j) {
     const p = nivel.pistas[j];
-    if (p === undefined) return "";
+    if (p === undefined) return v[j] === regras.VAZIO ? "Que sinal sobraria ou faltaria nos prédios se a antena ficasse aqui?" : "";
     const q = regras.chegam(nivel.n, v, j).length;
     return `${p === 0 ? "Nenhuma antena chega" : plural(p, "Uma antena chega", "# antenas chegam")} neste prédio. Por enquanto: ${q}.`;
   },

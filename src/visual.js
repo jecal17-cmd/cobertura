@@ -120,6 +120,7 @@ export class Visual extends Quadro {
 
   conteudo(j) {
     const { g, c, e, t, n } = this, { x, y } = this.casa(j), v = e.v[j], pista = this.nivel.pistas[j];
+    this.cadeado(j, x + c * 0.18, y + c * 0.8, c * 0.2);
     const k = this.calmo ? 1 : quique((t - this.nasceu[j]) / 0.5);
     if (pista !== undefined) {
       const est = e.estados[j], q = e.sinais[j], foco = e.foco?.pistas.includes(j);

@@ -27,5 +27,5 @@ export function conferir({ n, pistas }, v) {
   return { repetidas, estados, sinais, completo, ok: antenas.length === n && !repetidas.size && Object.values(estados).every((e) => e === "ok") };
 }
 
-// Casa com pista é prédio: nunca recebe antena.
-export const editavel = ({ pistas }, j) => pistas[j] === undefined;
+// Casa com pista é prédio e nunca recebe antena; casa que já vem pronta não muda.
+export const editavel = ({ pistas, dadas }, j) => pistas[j] === undefined && !dadas?.includes(j);

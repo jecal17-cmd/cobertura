@@ -1,7 +1,7 @@
 // Aulas do tutorial: tabuleiros e falas. Não importa nada, para os testes lerem direto.
 //
 // Cada aula: id, nome, resumo, `antes` (0 = básica, antes da primeira partida; N = aparece antes do nível N + 1),
-// `nivel` (n, pistas, solucao, dicas), `v` (como o tabuleiro começa, -1 é vazio) e `passos`. Tipos de passo:
+// `nivel` (n, pistas, solucao), `v` (como o tabuleiro começa, -1 é vazio) e `passos`. Tipos de passo:
 //   toque: casa                    a pessoa toca na casa marcada (com `procure`, ela precisa achar a casa sozinha)
 //   ponha: [casa, valor]           escolhe o valor da casa; `erros` explica cada engano, com um `exemplo` de tabuleiro se ajudar
 //   conta: [casa, opções, certa]   prevê um número
@@ -40,7 +40,7 @@ export const AULAS = [
   },
   {
     id: "zero", antes: 0, nome: "Prédio 0", resumo: "O melhor lugar para começar",
-    nivel: { n: 4, pistas: { 0: 0, 5: 0 }, solucao: [0, 0, 1, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 1, 0, 0], dicas: [[13, [5]], [2, [0]], [8, [0]]] },
+    nivel: { n: 4, pistas: { 0: 0, 5: 0 }, solucao: [0, 0, 1, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 1, 0, 0] },
     v: [-1, 0, -1, -1, 0, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1],
     passos: [
       { fala: "Nenhuma antena chega ao prédio 0, então não há antena colada nele. Marque as duas casas com o ponto.", marque: { casas: [6, 9], valor: 0 }, pistas: [5],
@@ -53,7 +53,7 @@ export const AULAS = [
   },
   {
     id: "vez", antes: 0, nome: "Sua vez", resumo: "Uma cidade pequena, sem ajuda",
-    nivel: { n: 4, pistas: { 1: 2, 2: 0, 3: 1, 7: 1, 11: 2 }, solucao: [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 3], dicas: [[0, [2]], [5, [2]], [10, [2]], [15, [3]]] },
+    nivel: { n: 4, pistas: { 1: 2, 2: 0, 3: 1, 7: 1, 11: 2 }, solucao: [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 3] },
     v: Array(16).fill(-1),
     passos: [
       { fala: "Agora é com você. Comece pelo prédio 0 e veja onde cabe a antena da primeira linha.", livre: true, certo: "Você já sabe jogar. Agora, a cidade de verdade." },

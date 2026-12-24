@@ -9,5 +9,6 @@ export const TEXTOS = {
     "Há uma antena em cada linha e em cada coluna.",
     "A potência é o alcance em passos: 1, 2 ou 3, sem andar na diagonal.",
     "O número no prédio diz quantas antenas chegam ali. Prédio nunca tem antena.",
+    "Nunca é preciso chutar: sempre há uma casa que dá para decidir. A Dica mostra qual e por quê.",
   ],
 };
