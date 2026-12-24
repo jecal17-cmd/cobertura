@@ -1,5 +1,7 @@
 // Liga as peças da Cobertura: níveis, regras, visual, textos e sons.
+import { AULAS } from "./aulas.js";
 import { iniciar } from "./base.js";
+import { cena } from "./cena.js";
 import { NIVEIS, DIARIOS } from "./niveis.js";
 import * as regras from "./regras.js";
 import { Visual, img, pronto } from "./visual.js";
@@ -9,7 +11,7 @@ const plural = (q, um, varios) => (q === 1 ? um : varios.replace("#", q));
 
 iniciar({
   id: "cobertura",
-  NIVEIS, DIARIOS, regras, Visual,
+  NIVEIS, DIARIOS, AULAS, regras, Visual, cena,
   pronto: Promise.all([pronto, fontes]),
   anota: false,
   soPositivas: true,

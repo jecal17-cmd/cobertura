@@ -84,6 +84,13 @@ p {
 body[data-tela=inicio] .pano::after {
   opacity: 0;
 }
+#vida {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+}
 #inicio {
   justify-content: space-between;
 }
@@ -107,6 +114,43 @@ body[data-tela=inicio] .pano::after {
 .botoes {
   display: grid;
   gap: 10px;
+}
+#inicio header {
+  animation: chega .7s ease-out both;
+}
+#inicio .botoes > * {
+  animation: chega .55s ease-out both;
+}
+#inicio .botoes > :nth-child(1) {
+  animation-delay: .15s;
+}
+#inicio .botoes > :nth-child(2) {
+  animation-delay: .23s;
+}
+#inicio .botoes > :nth-child(3) {
+  animation-delay: .31s;
+}
+@keyframes chega {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+#jogar small {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  margin-top: 2px;
+}
+.novidade::before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--acento);
+  margin-right: 8px;
+  vertical-align: 1px;
 }
 .par {
   display: grid;
@@ -166,7 +210,8 @@ svg.ic {
 #som[aria-pressed=false] .onda {
   display: none;
 }
-#niveis {
+#niveis,
+#aprender {
   overflow-y: auto;
 }
 #lista {
@@ -214,6 +259,201 @@ svg.ic {
 .nivel.ok {
   background: var(--feito);
   color: var(--feito-tinta);
+}
+#aulas {
+  display: grid;
+  gap: 14px;
+  padding: 14px 0;
+}
+#aulas section {
+  background: var(--cartao);
+  border-radius: var(--raio);
+  padding: 14px 12px 8px;
+}
+#aulas h2 {
+  font: var(--peso-titulo) 21px/1.2 var(--fonte-titulo);
+  padding: 0 4px 6px;
+}
+#aprender > .botao {
+  margin-bottom: 10px;
+  flex: none;
+}
+.aula {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  align-items: center;
+  width: 100%;
+  min-height: 62px;
+  padding: 6px 4px;
+  text-align: left;
+}
+.aula b {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--casa);
+  font-size: 16px;
+}
+.aula.ok b {
+  background: var(--feito);
+  color: var(--feito-tinta);
+}
+.aula span {
+  color: var(--tinta2);
+  font-size: 15px;
+  line-height: 1.3;
+}
+.aula strong {
+  display: block;
+  color: var(--tinta);
+  font-size: 17px;
+}
+.aula em {
+  display: block;
+  font-style: normal;
+  font-size: 13px;
+  font-weight: 700;
+}
+#aula-nome {
+  text-align: center;
+  font: var(--peso-titulo) 25px/1.2 var(--fonte-titulo);
+  margin-top: 4px;
+}
+#aula .topo {
+  grid-template-columns: 64px 1fr 64px;
+}
+#aula-pular {
+  grid-column: 3;
+  height: 48px;
+  font-weight: 700;
+  font-size: 16px;
+  text-align: right;
+  padding-right: 4px;
+}
+#aula-barra {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 5px;
+}
+#aula-barra i {
+  height: 7px;
+  border-radius: 4px;
+  background: var(--trilho);
+  overflow: hidden;
+}
+#aula-barra b {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: 4px;
+  background: var(--acento);
+  transition: width .35s;
+}
+#aula-palco {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  margin: 6px 0;
+}
+#aula-quadro {
+  position: relative;
+}
+#aula-tela {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+#fala {
+  min-height: 104px;
+  background: var(--cartao);
+  border-radius: var(--raio);
+  padding: 12px 16px;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  text-align: center;
+}
+#fala p {
+  font-weight: 600;
+  font-size: 17px;
+  line-height: 1.34;
+}
+#fala.ruim p {
+  color: var(--ruim);
+}
+#aula-ajuda {
+  min-height: 44px;
+  padding: 0 18px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#aula-acao {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 7px;
+  margin-top: 10px;
+  min-height: 72px;
+  align-items: center;
+}
+#aula-acao .botao {
+  min-height: 60px;
+  animation: chega .3s ease-out both;
+}
+.chama {
+  position: relative;
+  z-index: 1;
+}
+.casa.chama {
+  position: absolute;
+}
+.chama::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: inherit;
+  border: 4px solid #ffc400;
+  animation: anel 1.3s ease-in-out infinite;
+}
+.casa.chama::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 46%;
+  height: 46%;
+  margin: -23% 0 0 -23%;
+  border-radius: 50%;
+  background: rgb(255 255 255/.75);
+  box-shadow: 0 0 0 3px rgb(0 0 0/.25);
+  animation: toque 1.3s ease-in-out infinite;
+}
+@keyframes anel {
+  50% {
+    transform: scale(1.07);
+    opacity: .65;
+  }
+}
+@keyframes toque {
+  0% {
+    transform: scale(.55);
+    opacity: 0;
+  }
+  40% {
+    opacity: .8;
+  }
+  100% {
+    transform: scale(1.15);
+    opacity: 0;
+  }
 }
 #palco {
   flex: 1;
@@ -275,7 +515,8 @@ svg.ic {
 .tecla.gasta {
   opacity: .38;
 }
-#teclas.anotando .tecla {
+#teclas.anotando .tecla,
+#aula-acao.anotando .tecla {
   background: var(--casa);
   color: var(--tinta);
   font-size: 19px;
@@ -363,6 +604,17 @@ dialog .botao {
   margin-top: 8px;
 }
 @media (max-height: 640px) {
+  #fala {
+    min-height: 88px;
+    padding: 8px 14px;
+  }
+  #fala p {
+    font-size: 16px;
+  }
+  #aula-nome {
+    font-size: 21px;
+    margin-top: 0;
+  }
   .tecla {
     height: 50px;
   }
@@ -408,6 +660,7 @@ dialog .botao {
   --acento-tinta:#25143d;
   --botao2:#3b3580;
   --botao2-tinta:#f2eeff;
+  --trilho:rgb(255 255 255/.18);
   --cartao:#2c2862;
   --casa:#3f3987;
   --feito:#ffcf8a;
@@ -464,7 +717,7 @@ dialog .botao {
 </style>
 </head>
 <body data-tela="inicio">
-<div class="pano" aria-hidden="true"></div>
+<div class="pano" aria-hidden="true"><canvas id="vida"></canvas></div>
 
 <main id="inicio" class="tela">
   <header><h1>Cobertura</h1><p>Ache as antenas pelo sinal que chega nos prédios.</p></header>
@@ -472,7 +725,7 @@ dialog .botao {
     <button id="jogar" class="botao forte">Jogar</button>
     <div class="par"><button id="dia" class="botao">Desafio do dia</button><button id="ver-niveis" class="botao">Níveis</button></div>
     <div class="par">
-      <button class="botao" data-regras>Como jogar</button>
+      <button id="aprender-abrir" class="botao" data-ir="aprender">Como jogar</button>
       <button id="som" class="botao" aria-pressed="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.5z"/><path class="onda" d="M15.500 9a4.200 4.200 0 0 1 0 6M18.200 6.300a8 8 0 0 1 0 11.400"/><path class="mudo" d="m16 9.500 5 5m0-5-5 5"/></svg></button>
     </div>
   </div>
@@ -481,6 +734,20 @@ dialog .botao {
 <main id="niveis" class="tela" hidden>
   <div class="topo"><button class="redondo" data-ir="inicio" aria-label="Voltar ao início"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.500 5-7 7 7 7"/></svg></button><h1>Níveis</h1><span></span></div>
   <div id="lista"></div>
+</main>
+
+<main id="aprender" class="tela" hidden>
+  <div class="topo"><button class="redondo" data-ir="inicio" aria-label="Voltar ao início"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.500 5-7 7 7 7"/></svg></button><h1>Como jogar</h1><span></span></div>
+  <div id="aulas"></div>
+  <button class="botao" data-regras>Regras em resumo</button>
+</main>
+
+<main id="aula" class="tela" hidden>
+  <div class="topo"><button id="aula-voltar" class="redondo" aria-label="Sair do tutorial"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.500 5-7 7 7 7"/></svg></button><div id="aula-barra" aria-hidden="true"></div><button id="aula-pular">Pular</button></div>
+  <h1 id="aula-nome"></h1>
+  <div id="aula-palco"><div id="aula-quadro"><canvas id="aula-tela" aria-hidden="true"></canvas><div id="aula-casas" role="group" aria-label="Tabuleiro da aula"></div></div></div>
+  <div id="fala"><p id="fala-texto" aria-live="polite" aria-atomic="true"></p><button id="aula-ajuda" hidden>Me ajude</button></div>
+  <div id="aula-acao"></div>
 </main>
 
 <main id="jogo" class="tela" hidden>
@@ -502,6 +769,7 @@ dialog .botao {
   <p id="demo-texto"></p>
   <ul><li>Há uma antena em cada linha e em cada coluna.</li><li>A potência é o alcance em passos: 1, 2 ou 3, sem andar na diagonal.</li><li>O número no prédio diz quantas antenas chegam ali. Prédio nunca tem antena.</li></ul>
   <button class="botao forte" data-fechar>Entendi</button>
+  <button class="botao" data-ir="aprender">Abrir o tutorial</button>
 </dialog>
 <dialog id="fim" aria-labelledby="fim-t">
   <h2 id="fim-t">Resolvido!</h2>
@@ -516,6 +784,143 @@ dialog .botao {
     for (var name in all)
       __defProp(target, name, { get: all[name], enumerable: true });
   };
+
+  // src/aulas.js
+  var AULAS = [
+    {
+      id: "sinal",
+      antes: 0,
+      nome: "O sinal",
+      resumo: "Até onde cada potência chega",
+      nivel: { n: 4, pistas: { 11: 1 }, solucao: [0, 0, 0, 1, 0, 2, 0, 0, 3, 0, 0, 0, 0, 0, 1, 0] },
+      v: [-1, -1, -1, -1, -1, 2, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1],
+      passos: [
+        {
+          fala: "Toque na antena para ver até onde o sinal dela vai.",
+          toque: 5,
+          tempo: 1100,
+          certo: "Potência 2: o sinal anda até 2 passos. Não vale andar na diagonal."
+        },
+        {
+          fala: "Este prédio quer o sinal de 1 antena. Conte os passos até ele: que potência vai aqui?",
+          ponha: [8, 3],
+          pistas: [11],
+          v: [-1, -1, -1, 1, -1, 2, -1, -1, -1, -1, -1, -1, -1, -1, 1, -1],
+          erros: { 1: "Potência 1 só chega às casas coladas.", 2: "Faltou 1 passo para chegar ao prédio." },
+          errado: "Aqui vai uma antena. Falta a potência.",
+          certo: "3 passos, potência 3. O prédio acendeu."
+        }
+      ]
+    },
+    {
+      id: "linhas",
+      antes: 0,
+      nome: "Uma por linha",
+      resumo: "E uma por coluna também",
+      nivel: { n: 3, pistas: { 8: 1 }, solucao: [0, 1, 0, 0, 0, 1, 1, 0, 0] },
+      v: [-1, 1, -1, -1, -1, 1, -1, -1, -1],
+      passos: [
+        {
+          fala: "Cada linha e cada coluna tem uma antena só. As casas escuras já não podem. Onde fica a última?",
+          toque: 6,
+          procure: true,
+          errado: "Nessa linha ou coluna já existe uma antena.",
+          certo: "Linha livre e coluna livre: é aqui."
+        },
+        {
+          fala: "O prédio quer 1 antena e já recebe a de cima. Que potência não chega até ele?",
+          ponha: [6, 1],
+          pistas: [8],
+          errado: "O sinal chegaria ao prédio, e ele ficaria com 2.",
+          certo: "O número é exato: nem mais, nem menos."
+        }
+      ]
+    },
+    {
+      id: "zero",
+      antes: 0,
+      nome: "Prédio 0",
+      resumo: "O melhor lugar para começar",
+      nivel: { n: 4, pistas: { 0: 0, 5: 0 }, solucao: [0, 0, 1, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 1, 0, 0], dicas: [[13, [5]], [2, [0]], [8, [0]]] },
+      v: [-1, 0, -1, -1, 0, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1],
+      passos: [
+        {
+          fala: "Nenhuma antena chega ao prédio 0, então não há antena colada nele. Marque as duas casas com o ponto.",
+          marque: { casas: [6, 9], valor: 0 },
+          pistas: [5],
+          errado: "Use o ponto, nas casas marcadas.",
+          certo: "O ponto é um lembrete seu: aqui não há antena."
+        },
+        { fala: "Olhe a segunda linha. Onde a antena dela ainda cabe?", toque: 7, procure: true, errado: "Procure na segunda linha uma casa sem ponto.", certo: "Só sobrou esta." },
+        {
+          fala: "Que potência ela tem, se o sinal não pode chegar ao prédio 0?",
+          ponha: [7, 1],
+          pistas: [5],
+          errado: "O prédio está a 2 passos. Esse sinal chegaria lá.",
+          certo: "Potência 1: para um passo antes."
+        },
+        { fala: "Faltam três antenas. Use os dois prédios 0 e a regra da linha e da coluna.", livre: true, certo: "Cidade resolvida com dois prédios." }
+      ]
+    },
+    {
+      id: "vez",
+      antes: 0,
+      nome: "Sua vez",
+      resumo: "Uma cidade pequena, sem ajuda",
+      nivel: { n: 4, pistas: { 1: 2, 2: 0, 3: 1, 7: 1, 11: 2 }, solucao: [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 3], dicas: [[0, [2]], [5, [2]], [10, [2]], [15, [3]]] },
+      v: Array(16).fill(-1),
+      passos: [
+        { fala: "Agora é com você. Comece pelo prédio 0 e veja onde cabe a antena da primeira linha.", livre: true, certo: "Você já sabe jogar. Agora, a cidade de verdade." }
+      ]
+    },
+    {
+      id: "cruzar",
+      antes: 8,
+      nome: "Cruzar dois prédios",
+      resumo: "Quando um sozinho não decide",
+      nivel: { n: 4, pistas: { 2: 1, 6: 3 }, solucao: [0, 2, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 2, 0] },
+      v: [-1, 2, -1, -1, -1, -1, -1, 1, 1, -1, -1, -1, -1, -1, -1, -1],
+      passos: [
+        { fala: "O prédio 3 já recebe duas antenas e quer mais uma. Ele está a 2 passos da casa marcada: potência 2 ou 3.", leia: true, casas: [14], pistas: [6] },
+        {
+          fala: "O prédio 1 já tem a antena dele e está a 3 passos. Que potência serve para os dois?",
+          ponha: [14, 2],
+          pistas: [2, 6],
+          cruza: true,
+          erros: { 1: "Com 1, o prédio 3 fica sem a terceira antena.", 3: "Com 3, o sinal chega também ao prédio 1." },
+          errado: "Aqui vai uma antena. Falta a potência.",
+          certo: "Um prédio disse o mínimo. O outro, o máximo."
+        }
+      ]
+    }
+  ];
+
+  // src/abertura.js
+  function criarAbertura(canvas, cena2, calmo) {
+    const g = canvas.getContext("2d");
+    let k = 1, x0 = 0, y0 = 0, d = 1, W = 0, H = 0, parada = false;
+    function medir() {
+      W = innerWidth;
+      H = innerHeight;
+      d = Math.min(1.5, window.devicePixelRatio || 1);
+      canvas.width = Math.round(W * d);
+      canvas.height = Math.round(H * d);
+      k = Math.max(W / 900, H / 1600);
+      x0 = (W - 900 * k) * 0.5;
+      y0 = (H - 1600 * k) * 0.62;
+      parada = false;
+    }
+    addEventListener("resize", medir);
+    medir();
+    return (t) => {
+      if (parada) return;
+      g.setTransform(1, 0, 0, 1, 0, 0);
+      g.clearRect(0, 0, canvas.width, canvas.height);
+      g.setTransform(d * k, 0, 0, d * k, d * x0, d * y0);
+      cena2(g, calmo ? 3 : t);
+      parada = calmo;
+    };
+  }
 
   // src/som.js
   function criarSom(sons, ligado) {
@@ -550,18 +955,382 @@ dialog .botao {
     };
   }
 
-  // src/base.js
-  var $ = (id) => document.getElementById(id);
+  // src/tabuleiro.js
   var VAZIO = -1;
+  function montarCasas(el, nivel, aoTocar) {
+    const n = nivel.n;
+    el.innerHTML = "";
+    nivel.solucao.forEach((_, j) => {
+      const b = document.createElement("button");
+      b.className = "casa";
+      b.dataset.j = j;
+      b.onclick = () => aoTocar(j);
+      b.onkeydown = (e) => {
+        const d = { ArrowUp: -n, ArrowDown: n, ArrowLeft: -1, ArrowRight: 1 }[e.key];
+        if (d === void 0 || Math.abs(d) === 1 && Math.floor((j + d) / n) !== Math.floor(j / n)) return;
+        const alvo = el.children[j + d];
+        if (alvo) {
+          e.preventDefault();
+          alvo.focus();
+        }
+      };
+      el.append(b);
+    });
+  }
+  function montarTeclas(el, teclas, aoTocar) {
+    el.innerHTML = "";
+    for (const t of teclas) {
+      const b = document.createElement("button");
+      b.className = "tecla";
+      b.innerHTML = t.html;
+      b.setAttribute("aria-label", t.nome);
+      b.dataset.v = t.v;
+      b.onclick = () => aoTocar(t.v);
+      el.append(b);
+    }
+  }
+  function rotularCasas(el, cfg, nivel, v, sel) {
+    const n = nivel.n;
+    [...el.children].forEach((b, j) => {
+      const pista = nivel.pistas[j];
+      b.setAttribute("aria-label", `Linha ${Math.floor(j / n) + 1}, coluna ${j % n + 1}` + (pista !== void 0 ? `, pista ${cfg.pistaTexto(pista)}` : "") + (v[j] === VAZIO ? "" : `, ${cfg.valorTexto(v[j])}`));
+      b.setAttribute("aria-pressed", sel === j);
+    });
+  }
+  function encaixar(palco, quadro, casas, visual) {
+    const caixa = palco.getBoundingClientRect();
+    if (!caixa.width || !visual) return;
+    const { w, h } = visual.medir(caixa.width, caixa.height);
+    Object.assign(quadro.style, { width: w + "px", height: h + "px" });
+    [...casas.children].forEach((b, j) => {
+      const r2 = visual.casa(j);
+      Object.assign(b.style, { left: r2.x + "px", top: r2.y + "px", width: r2.w + "px", height: r2.h + "px" });
+    });
+  }
+  function acharDica(cfg, nivel, v) {
+    const s = nivel.solucao, { regras } = cfg;
+    const errada = v.findIndex((x, j) => x !== VAZIO && regras.editavel(nivel, j) && x !== s[j]);
+    if (errada >= 0) return { errada };
+    const d = (nivel.dicas ?? []).find(([j]) => v[j] !== s[j]);
+    if (d) return { casa: d[0], pistas: d[1] };
+    const livres = s.map((_, j) => j).filter((j) => regras.editavel(nivel, j) && v[j] !== s[j] && !(cfg.soPositivas && s[j] === 0));
+    if (!livres.length) return null;
+    const presos = (j) => new Set(regras.linhaColuna(nivel.n, j).map((k) => v[k]).filter((x) => x !== VAZIO)).size;
+    return { casa: livres.sort((a, b) => presos(b) - presos(a))[0], pistas: [] };
+  }
+  function textoDica(cfg, nivel, pistas) {
+    const nomes = pistas.map((k) => cfg.pistaTexto(nivel.pistas[k]));
+    return nomes.length === 0 ? "Dá para decidir a casa marcada pela linha e pela coluna." : nomes.length === 1 ? `A pista ${nomes[0]} decide a casa marcada.` : nomes.length <= 3 ? `Cruze as pistas ${nomes.slice(0, -1).join(", ")} e ${nomes[nomes.length - 1]}: elas decidem a casa marcada.` : "Cruze as pistas em destaque: elas decidem a casa marcada.";
+  }
+
+  // src/tutorial.js
+  var $ = (id) => document.getElementById(id);
+  var VAZIO2 = -1;
+  var FEITA = 1;
+  var PULADA = 2;
+  function criarTutorial({ cfg, calmo, som, dados, gravar, ir }) {
+    const { AULAS: AULAS2, regras, Visual: Visual2 } = cfg;
+    let fila = [], k = 0, i = 0, saida = null;
+    let aula = null, passo = null, nivel = null, visual = null;
+    let v = [], notas = [], fixas = [], sel = VAZIO2, foco = null, dica = null, erros = 0, pronto2 = false, volta = null, espera = 0;
+    const basicas = AULAS2.filter((a) => a.antes === 0);
+    const pendentes = (n) => AULAS2.filter((a) => !dados.aulas[a.id] && (a.antes === 0 || a.antes === n && !dados.feitos["n" + n] && !dados.partidas["n" + n]));
+    const comecou = () => basicas.every((a) => dados.aulas[a.id]);
+    function comecar(lista, fim) {
+      fila = lista;
+      k = 0;
+      saida = fim;
+      ir("aula");
+      abrirAula();
+    }
+    function abrirAula() {
+      aula = fila[k];
+      i = 0;
+      nivel = { ...aula.nivel };
+      v = [...aula.v];
+      notas = v.map(() => 0);
+      fixas = v.map((x) => x !== VAZIO2);
+      visual = new Visual2($("aula-tela"), nivel, calmo);
+      montarCasas($("aula-casas"), nivel, tocarCasa);
+      $("aula-nome").textContent = aula.nome;
+      $("aula-pular").hidden = !saida.pular;
+      $("aula-barra").innerHTML = fila.map(() => "<i><b></b></i>").join("");
+      abrirPasso();
+      ajustar();
+    }
+    function abrirPasso() {
+      clearTimeout(espera);
+      passo = aula.passos[i];
+      const [alvo] = passo.ponha ?? passo.anote ?? passo.conta ?? [VAZIO2];
+      if (passo.v) v = [...passo.v];
+      if (passo.livre) fixas = v.map((x) => x !== VAZIO2);
+      nivel.pistas = passo.so ? Object.fromEntries(passo.so.map((j) => [j, aula.nivel.pistas[j]])) : aula.nivel.pistas;
+      erros = 0;
+      pronto2 = false;
+      dica = null;
+      volta = null;
+      sel = alvo;
+      foco = { casas: [...alvo >= 0 ? [alvo] : [], ...passo.casas ?? []], pistas: passo.pistas ?? [] };
+      falar(passo.fala);
+      const acao = $("aula-acao");
+      acao.className = "";
+      if (passo.leia) continuar();
+      else if (passo.toque !== void 0) acao.innerHTML = "";
+      else if (passo.conta) montarTeclas(acao, passo.conta[1].map((x) => ({ v: x, nome: `${x}`, html: `${x}` })), responder);
+      else montarTeclas(acao, cfg.teclas(nivel.n), responder);
+      acao.classList.toggle("anotando", !!passo.anote);
+      $("aula-ajuda").hidden = !passo.livre;
+      [...$("aula-barra").children].forEach((b, q) => {
+        b.firstChild.style.width = q < k ? "100%" : q > k ? "0" : i / aula.passos.length * 100 + "%";
+      });
+      pintar();
+      visual.animar(-1);
+    }
+    function falar(texto, ruim) {
+      $("fala-texto").textContent = texto;
+      $("fala").classList.toggle("ruim", !!ruim);
+    }
+    function pintar() {
+      var _a2, _b;
+      visual.por({ v, notas, sel, foco: pronto2 ? null : foco, ...regras.conferir(nivel, v) });
+      rotularCasas($("aula-casas"), cfg, nivel, v, sel);
+      const chama = pronto2 ? [] : passo.marque ? passo.marque.casas.filter((j) => v[j] !== passo.marque.valor && j !== sel) : passo.toque !== void 0 && (!passo.procure || erros > 1) ? [passo.toque] : [];
+      [...$("aula-casas").children].forEach((b, j) => b.classList.toggle("chama", chama.includes(j)));
+      const certa = ((_a2 = passo.ponha) == null ? void 0 : _a2[1]) ?? ((_b = passo.conta) == null ? void 0 : _b[2]) ?? (passo.marque && sel >= 0 ? passo.marque.valor : void 0);
+      [...$("aula-acao").querySelectorAll(".tecla")].forEach((b) => b.classList.toggle("chama", !pronto2 && certa !== void 0 && +b.dataset.v === certa && (erros > 1 || !!passo.marque)));
+    }
+    function desfazerErro() {
+      clearTimeout(espera);
+      if (volta) {
+        [v, sel] = volta;
+        volta = null;
+      }
+    }
+    function errar(texto, exemplo, de = sel) {
+      erros++;
+      falar(texto, true);
+      som.tocar("apagar");
+      if (!exemplo) return pintar();
+      volta = [v, sel];
+      v = exemplo;
+      if (de >= 0) sel = de;
+      pintar();
+      visual.animar(de);
+      espera = setTimeout(() => {
+        desfazerErro();
+        pintar();
+      }, calmo ? 2600 : 3400);
+    }
+    function tocarCasa(j) {
+      desfazerErro();
+      if (passo.toque !== void 0 && !pronto2) {
+        if (j !== passo.toque) return passo.procure ? errar(passo.errado) : pintar();
+        sel = j;
+        pintar();
+        visual.animar(j);
+        som.tocar("tocar", v[j]);
+        return acertar(passo.procure ? 0 : passo.tempo ?? 1500);
+      }
+      if (pronto2 || passo.livre || passo.marque) {
+        sel = sel === j && !passo.marque ? VAZIO2 : j;
+        if (foco && !foco.casas.includes(j)) {
+          foco = null;
+          dica = null;
+        }
+      }
+      pintar();
+      if (sel >= 0) {
+        visual.animar(sel);
+        som.tocar("tocar", v[sel]);
+      }
+    }
+    function responder(x) {
+      var _a2;
+      if (pronto2) return;
+      desfazerErro();
+      if (passo.livre) return jogar(x);
+      if (passo.conta) {
+        if (x !== passo.conta[2]) {
+          errar(passo.errado);
+          return visual.animar(sel);
+        }
+        visual.animar(sel);
+        som.tocar("dica");
+        return acertar(calmo ? 0 : 900);
+      }
+      if (passo.anote) {
+        const [j2, quais] = passo.anote;
+        if (!quais.includes(x)) return errar(passo.errado);
+        notas[j2] ^= 1 << x;
+        som.tocar("nota");
+        falar(passo.fala);
+        pintar();
+        if (quais.every((y) => notas[j2] & 1 << y)) acertar(0);
+        return;
+      }
+      if (passo.marque) {
+        if (sel < 0) return falar("Primeiro toque numa das casas marcadas.", true);
+        if (x !== passo.marque.valor || !passo.marque.casas.includes(sel)) return errar(passo.errado);
+        por(sel, x);
+        sel = VAZIO2;
+        pintar();
+        if (passo.marque.casas.every((j2) => v[j2] === x)) acertar(0);
+        else falar(passo.fala);
+        return;
+      }
+      const [j, certo] = passo.ponha;
+      if (x !== certo) {
+        const e = (_a2 = passo.erros) == null ? void 0 : _a2[x], exemplo = (e == null ? void 0 : e.exemplo) ? [...e.exemplo] : v.map((y, q) => q === j ? x : y);
+        const repete = regras.conferir(nivel, v.map((y, q) => q === j ? x : y)).repetidas.size;
+        return errar((e == null ? void 0 : e.texto) ?? e ?? (repete ? cfg.textos.repetida : passo.errado), exemplo, !e && repete ? -1 : passo.anima > -1 ? passo.anima : j);
+      }
+      por(j, x);
+      acertar(passo.depois ? 700 : 0);
+      animar(passo.anima ?? j);
+    }
+    function animar(j) {
+      sel = j;
+      pintar();
+      if (j >= 0) visual.animar(j);
+    }
+    function por(j, x) {
+      v[j] = x;
+      if (x === VAZIO2) notas[j] = 0;
+      else if (cfg.anota) for (const q of regras.linhaColuna(nivel.n, j)) notas[q] &= ~(1 << x);
+      som.tocar(x === VAZIO2 ? "apagar" : "colocar", x);
+    }
+    function jogar(x) {
+      if (sel < 0) return falar("Toque numa casa primeiro.", true);
+      if (!regras.editavel(nivel, sel) || fixas[sel]) return falar(cfg.textos.fixa, true);
+      por(sel, v[sel] === x ? VAZIO2 : x);
+      foco = null;
+      dica = null;
+      pintar();
+      visual.animar(sel);
+      const s = regras.conferir(nivel, v);
+      if (s.ok) {
+        sel = VAZIO2;
+        pintar();
+        visual.vitoria();
+        som.tocar("vitoria");
+        return acertar(0);
+      }
+      if (s.repetidas.size) falar(cfg.textos.repetida, true);
+      else if (s.completo) falar("Tudo preenchido, mas há pistas que não batem.", true);
+      else falar(cfg.lerCasa(nivel, v, sel) || passo.fala);
+    }
+    function ajudar() {
+      const d = acharDica(cfg, nivel, v);
+      if (!d || pronto2) return;
+      if (d.errada !== void 0) {
+        sel = d.errada;
+        foco = { casas: [sel], pistas: [], erro: true };
+        dica = null;
+        falar("Esta casa está errada. Toque no mesmo valor para apagar.", true);
+        return pintar();
+      }
+      sel = d.casa;
+      if (dica === d.casa) {
+        dica = null;
+        return jogar(nivel.solucao[sel]);
+      }
+      dica = d.casa;
+      foco = { casas: [d.casa], pistas: d.pistas };
+      falar(textoDica(cfg, nivel, d.pistas) + " Toque de novo para preencher.");
+      som.tocar("dica");
+      pintar();
+    }
+    function acertar(ms) {
+      pronto2 = true;
+      $("aula-ajuda").hidden = true;
+      pintar();
+      clearTimeout(espera);
+      espera = setTimeout(() => {
+        if (passo.depois) {
+          for (const [j, x] of Object.entries(passo.depois)) v[j] = x;
+          animar(sel);
+        }
+        if (passo.mostra !== void 0 && !calmo) espera = setTimeout(() => {
+          visual.festa = void 0;
+          animar(passo.mostra);
+        }, 2200);
+        falar(passo.certo ?? "Isso.");
+        continuar();
+      }, calmo ? 0 : ms);
+    }
+    function continuar() {
+      const ultimo = i === aula.passos.length - 1, fim = ultimo && k === fila.length - 1;
+      const b = document.createElement("button");
+      b.className = "botao forte";
+      b.id = "aula-seguir";
+      b.textContent = fim ? saida.texto : "Continuar";
+      b.onclick = seguir;
+      const acao = $("aula-acao");
+      acao.innerHTML = "";
+      acao.className = "so-botao";
+      acao.append(b);
+      b.focus({ preventScroll: true });
+      if (ultimo) $("aula-barra").children[k].firstChild.style.width = "100%";
+    }
+    function seguir() {
+      desfazerErro();
+      som.acordar();
+      if (++i < aula.passos.length) return abrirPasso();
+      dados.aulas[aula.id] = FEITA;
+      gravar();
+      if (++k < fila.length) return abrirAula();
+      encerrar(saida.aoTerminar);
+    }
+    function pular() {
+      for (const a of fila.slice(k)) dados.aulas[a.id] = dados.aulas[a.id] || PULADA;
+      gravar();
+      encerrar(saida.aoTerminar);
+    }
+    function encerrar(fn) {
+      clearTimeout(espera);
+      aula = null;
+      visual = null;
+      fn();
+    }
+    function ajustar() {
+      if (aula) encaixar($("aula-palco"), $("aula-quadro"), $("aula-casas"), visual);
+    }
+    $("aula-pular").onclick = pular;
+    $("aula-ajuda").onclick = ajudar;
+    $("aula-voltar").onclick = () => sair();
+    const sair = () => encerrar((saida == null ? void 0 : saida.aoSair) ?? (() => ir("inicio")));
+    new ResizeObserver(ajustar).observe($("aula-palco"));
+    return {
+      basicas,
+      pendentes,
+      comecou,
+      comecar,
+      sair,
+      ajustar,
+      FEITA,
+      ativo: () => !!aula,
+      quadro: (t) => {
+        if (visual) visual.quadro(t);
+      },
+      tecla: (x) => {
+        if (aula && !passo.leia && !passo.conta && passo.toque === void 0) responder(x);
+      }
+    };
+  }
+
+  // src/base.js
+  var $2 = (id) => document.getElementById(id);
+  var VAZIO3 = -1;
   function iniciar(cfg) {
     const { NIVEIS: NIVEIS2, DIARIOS: DIARIOS2, regras, Visual: Visual2 } = cfg;
     const CHAVE = cfg.id + ":v1";
     const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let dados = { feitos: {}, partidas: {}, som: true, ultimo: 0, viuRegras: false };
+    let dados = { feitos: {}, partidas: {}, som: true, ultimo: 0 };
     try {
       dados = { ...dados, ...JSON.parse(localStorage.getItem(CHAVE) || "{}") };
     } catch {
     }
+    dados.aulas ?? (dados.aulas = Object.keys(dados.feitos).length ? Object.fromEntries(cfg.AULAS.filter((a) => a.antes === 0).map((a) => [a.id, 2])) : {});
     const gravar = () => {
       const valor = JSON.stringify(dados);
       try {
@@ -572,7 +1341,7 @@ dialog .botao {
     };
     const som = criarSom(cfg.sons, () => dados.som);
     let p = null;
-    let visual = null, demo = null, rolando = 0, esperaFim = 0;
+    let visual = null, demo = null, rolando = 0, esperaFim = 0, esperaAjuda = 0;
     const hoje = () => {
       const d = /* @__PURE__ */ new Date();
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
@@ -586,6 +1355,11 @@ dialog .botao {
       var _a2, _b;
       const diario = chave[0] === "d", i = diario ? -1 : +chave.slice(1);
       const nivel = diario ? doDia() : NIVEIS2[i];
+      const aulas = tutorial.pendentes(i);
+      if (aulas.length) {
+        const destino = diario ? "Jogar o desafio" : i ? `Jogar ${capitulo(i).nome} ${i - capitulo(i).de + 1}` : "Jogar o nível 1";
+        return tutorial.comecar(aulas, { texto: destino, pular: true, aoTerminar: () => abrir(chave) });
+      }
       const salvo = dados.partidas[chave];
       const n2 = nivel.n ** 2;
       p = {
@@ -598,24 +1372,30 @@ dialog .botao {
         dica: null,
         anotar: false,
         passado: [],
-        v: ((_a2 = salvo == null ? void 0 : salvo.v) == null ? void 0 : _a2.length) === n2 ? [...salvo.v] : Array(n2).fill(VAZIO),
+        v: ((_a2 = salvo == null ? void 0 : salvo.v) == null ? void 0 : _a2.length) === n2 ? [...salvo.v] : Array(n2).fill(VAZIO3),
         notas: ((_b = salvo == null ? void 0 : salvo.notas) == null ? void 0 : _b.length) === n2 ? [...salvo.notas] : Array(n2).fill(0)
       };
+      p.v = p.v.map((x, j) => regras.editavel(nivel, j) ? x : VAZIO3);
       if (!diario) dados.ultimo = i;
       gravar();
-      visual = new Visual2($("tela"), nivel, calmo);
+      visual = new Visual2($2("tela"), nivel, calmo);
       clearTimeout(esperaFim);
-      montarCasas();
-      montarTeclas();
-      $("titulo").textContent = diario ? "Desafio do dia" : `${capitulo(i).nome} ${i - capitulo(i).de + 1}`;
+      montarCasas($2("casas"), nivel, tocarCasa);
+      montarTeclas($2("teclas"), cfg.teclas(nivel.n), colocar);
+      if (i === 0 && p.v.every((x) => x === VAZIO3)) p.foco = { casas: [], pistas: nivel.dicas[0][1] };
+      $2("titulo").textContent = diario ? "Desafio do dia" : `${capitulo(i).nome} ${i - capitulo(i).de + 1}`;
       ajustar();
       atualizar();
       ir("jogo");
-      if (!dados.viuRegras) {
-        dados.viuRegras = true;
-        gravar();
-        mostrarRegras();
-      }
+      oferecerAjuda();
+    }
+    function oferecerAjuda() {
+      clearTimeout(esperaAjuda);
+      $2("dica").classList.remove("chama");
+      if (p.diario || p.i > 2) return;
+      esperaAjuda = setTimeout(() => {
+        if (location.hash === "#jogo" && !situacao().ok) $2("dica").classList.add("chama");
+      }, 25e3);
     }
     const situacao = () => regras.conferir(p.nivel, p.v);
     function mudar(fn) {
@@ -627,28 +1407,29 @@ dialog .botao {
       dados.partidas[p.chave] = { v: p.v, notas: p.notas };
       gravar();
       atualizar();
+      oferecerAjuda();
     }
     function colocar(valor) {
       if (p.sel < 0) return avisar("Toque numa casa primeiro.");
       if (!regras.editavel(p.nivel, p.sel)) return avisar(cfg.textos.fixa);
       const j = p.sel;
-      if (p.anotar && valor !== VAZIO && cfg.anota) {
-        if (p.v[j] !== VAZIO) return avisar("Apague a casa antes de anotar.");
+      if (p.anotar && valor !== VAZIO3 && cfg.anota) {
+        if (p.v[j] !== VAZIO3) return avisar("Apague a casa antes de anotar.");
         som.tocar("nota");
         return mudar(() => {
           p.notas[j] ^= 1 << valor;
         });
       }
-      if (p.v[j] === valor) valor = VAZIO;
+      if (p.v[j] === valor) valor = VAZIO3;
       mudar(() => {
         p.v[j] = valor;
-        if (valor === VAZIO) {
+        if (valor === VAZIO3) {
           p.notas[j] = 0;
           return;
         }
         if (cfg.anota) for (const k of regras.linhaColuna(p.nivel.n, j)) p.notas[k] &= ~(1 << valor);
       });
-      som.tocar(valor === VAZIO ? "apagar" : "colocar", valor);
+      som.tocar(valor === VAZIO3 ? "apagar" : "colocar", valor);
       visual.animar(j);
       const s = situacao();
       if (s.ok) vencer();
@@ -665,144 +1446,97 @@ dialog .botao {
       avisar("Resolvido!");
       const prox = p.diario ? -1 : p.i + 1;
       const temProx = prox >= 0 && prox < NIVEIS2.length;
-      $("fim-texto").textContent = p.diario ? "Amanhã tem outro." : temProx && capitulo(prox) !== capitulo(p.i) ? `${capitulo(p.i).nome} completa. Próximo capítulo: ${capitulo(prox).nome}. ${capitulo(prox).texto}` : temProx ? nova ? cfg.textos.fim : "Mais uma vez resolvido." : "Você chegou ao último nível.";
-      $("proximo").textContent = temProx ? "Próximo nível" : "Ver níveis";
-      $("proximo").onclick = () => {
-        $("fim").close();
+      $2("fim-texto").textContent = p.diario ? "Amanhã tem outro." : temProx && capitulo(prox) !== capitulo(p.i) ? `${capitulo(p.i).nome} completa. Próximo capítulo: ${capitulo(prox).nome}. ${capitulo(prox).texto}` : temProx ? nova ? cfg.textos.fim : "Mais uma vez resolvido." : "Você chegou ao último nível.";
+      $2("proximo").textContent = temProx ? "Próximo nível" : "Ver níveis";
+      $2("proximo").onclick = () => {
+        $2("fim").close();
         temProx ? abrir("n" + prox) : ir("niveis");
       };
       esperaFim = setTimeout(() => {
-        if (location.hash === "#jogo") $("fim").showModal();
+        if (location.hash === "#jogo") $2("fim").showModal();
       }, calmo ? 300 : 2600);
     }
     function dica() {
-      const s = p.nivel.solucao, vazia = (x) => x === VAZIO;
       if (situacao().ok) return;
+      oferecerAjuda();
       if (p.dica) {
-        const j = p.dica.casa;
+        const j = p.dica.casa, alvo = p.nivel.solucao[j];
         p.sel = j;
         p.anotar = false;
-        const alvo = s[j];
         p.dica = null;
         p.foco = null;
         if (p.v[j] !== alvo) colocar(alvo);
         return;
       }
-      const errada = p.v.findIndex((x, j) => !vazia(x) && regras.editavel(p.nivel, j) && x !== s[j]);
-      if (errada >= 0) {
-        p.foco = { casas: [errada], pistas: [], erro: true };
-        p.sel = errada;
+      const d = acharDica(cfg, p.nivel, p.v);
+      if (!d) return;
+      if (d.errada !== void 0) {
+        p.foco = { casas: [d.errada], pistas: [], erro: true };
+        p.sel = d.errada;
         atualizar();
         return avisar("Esta casa está errada. Apague e reveja as pistas em volta.", true);
       }
-      let d = p.nivel.dicas.find(([j]) => p.v[j] !== s[j]);
-      if (!d) {
-        const livres = s.map((x, j) => j).filter((j) => regras.editavel(p.nivel, j) && p.v[j] !== s[j] && !(cfg.soPositivas && s[j] === 0));
-        if (!livres.length) return;
-        const presos = (j) => new Set(regras.linhaColuna(p.nivel.n, j).map((k) => p.v[k]).filter((x) => !vazia(x))).size;
-        d = [livres.sort((a, b) => presos(b) - presos(a))[0], []];
-      }
-      p.dica = { casa: d[0] };
-      p.foco = { casas: [d[0]], pistas: d[1] };
-      p.sel = d[0];
+      p.dica = { casa: d.casa };
+      p.foco = { casas: [d.casa], pistas: d.pistas };
+      p.sel = d.casa;
       atualizar();
-      const nomes = d[1].map((k) => cfg.pistaTexto(p.nivel.pistas[k]));
-      avisar((nomes.length === 0 ? "Dá para decidir a casa marcada pela linha e pela coluna." : nomes.length === 1 ? `A pista ${nomes[0]} decide a casa marcada.` : nomes.length <= 3 ? `Cruze as pistas ${nomes.slice(0, -1).join(", ")} e ${nomes[nomes.length - 1]}: elas decidem a casa marcada.` : "Cruze as pistas em destaque: elas decidem a casa marcada.") + " Toque em Dica de novo para preencher.");
+      visual.animar(-1);
+      avisar(textoDica(cfg, p.nivel, d.pistas) + " Toque em Dica de novo para preencher.");
       som.tocar("dica");
     }
-    function montarCasas() {
-      const n = p.nivel.n;
-      $("casas").innerHTML = "";
-      p.nivel.solucao.forEach((_, j) => {
-        const b = document.createElement("button");
-        b.className = "casa";
-        b.dataset.j = j;
-        b.onclick = () => {
-          p.sel = p.sel === j ? -1 : j;
-          if (p.foco && !p.foco.casas.includes(j)) {
-            p.foco = null;
-            p.dica = null;
-          }
-          atualizar();
-          if (p.sel >= 0) {
-            visual.animar(j);
-            som.tocar("tocar", p.v[j]);
-          }
-        };
-        b.onkeydown = (e) => {
-          const d = { ArrowUp: -n, ArrowDown: n, ArrowLeft: -1, ArrowRight: 1 }[e.key];
-          if (d === void 0 || Math.abs(d) === 1 && Math.floor((j + d) / n) !== Math.floor(j / n)) return;
-          const alvo = $("casas").children[j + d];
-          if (alvo) {
-            e.preventDefault();
-            alvo.focus();
-          }
-        };
-        $("casas").append(b);
-      });
-    }
-    function montarTeclas() {
-      $("teclas").innerHTML = "";
-      for (const t of cfg.teclas(p.nivel.n)) {
-        const b = document.createElement("button");
-        b.className = "tecla";
-        b.innerHTML = t.html;
-        b.setAttribute("aria-label", t.nome);
-        b.dataset.v = t.v;
-        b.onclick = () => colocar(t.v);
-        $("teclas").append(b);
+    function tocarCasa(j) {
+      p.sel = p.sel === j ? -1 : j;
+      if (p.foco && !p.foco.casas.includes(j)) {
+        p.foco = null;
+        p.dica = null;
+      }
+      atualizar();
+      if (p.sel >= 0) {
+        visual.animar(j);
+        som.tocar("tocar", p.v[j]);
       }
     }
     function atualizar() {
       const s = situacao(), n = p.nivel.n;
       visual.por({ v: p.v, notas: p.notas, sel: p.sel, foco: p.foco, ...s });
-      [...$("casas").children].forEach((b, j) => {
-        const pista = p.nivel.pistas[j], v = p.v[j];
-        b.setAttribute("aria-label", `Linha ${Math.floor(j / n) + 1}, coluna ${j % n + 1}` + (pista !== void 0 ? `, pista ${cfg.pistaTexto(pista)}` : "") + (v === VAZIO ? "" : `, ${cfg.valorTexto(v)}`));
-        b.setAttribute("aria-pressed", p.sel === j);
-      });
-      $("desfazer").classList.toggle("apagado", !p.passado.length);
-      $("anotar").hidden = !cfg.anota;
-      $("anotar").setAttribute("aria-pressed", p.anotar);
-      $("teclas").classList.toggle("anotando", p.anotar);
+      rotularCasas($2("casas"), cfg, p.nivel, p.v, p.sel);
+      $2("desfazer").classList.toggle("apagado", !p.passado.length);
+      $2("anotar").hidden = !cfg.anota;
+      $2("anotar").setAttribute("aria-pressed", p.anotar);
+      $2("teclas").classList.toggle("anotando", p.anotar);
       const usados = {};
       p.v.forEach((x) => {
         usados[x] = (usados[x] || 0) + 1;
       });
-      [...$("teclas").children].forEach((b) => b.classList.toggle("gasta", !!cfg.anota && usados[b.dataset.v] >= n));
+      [...$2("teclas").children].forEach((b) => b.classList.toggle("gasta", !!cfg.anota && usados[b.dataset.v] >= n));
       const licao = !p.diario && cfg.licoes[p.i];
-      avisar(s.repetidas.size ? cfg.textos.repetida : p.sel >= 0 && cfg.lerCasa ? cfg.lerCasa(p.nivel, p.v, p.sel) || licao || "" : licao || (p.v.every((x) => x === VAZIO) ? cfg.textos.comeco : ""), s.repetidas.size > 0);
+      avisar(s.repetidas.size ? cfg.textos.repetida : p.sel >= 0 && cfg.lerCasa ? cfg.lerCasa(p.nivel, p.v, p.sel) || licao || "" : licao || (p.v.every((x) => x === VAZIO3) ? cfg.textos.comeco : ""), s.repetidas.size > 0);
     }
     let ultimoAviso = "";
     function avisar(texto, ruim) {
-      if (texto !== ultimoAviso) $("aviso").textContent = ultimoAviso = texto;
-      $("aviso").classList.toggle("ruim", !!ruim);
+      if (texto !== ultimoAviso) $2("aviso").textContent = ultimoAviso = texto;
+      $2("aviso").classList.toggle("ruim", !!ruim);
     }
     function ajustar() {
-      if (!p || !visual) return;
-      const caixa = $("palco").getBoundingClientRect();
-      if (!caixa.width) return;
-      const { w, h } = visual.medir(caixa.width, caixa.height);
-      Object.assign($("quadro").style, { width: w + "px", height: h + "px" });
-      [...$("casas").children].forEach((b, j) => {
-        const r = visual.casa(j);
-        Object.assign(b.style, { left: r.x + "px", top: r.y + "px", width: r.w + "px", height: r.h + "px" });
-      });
+      if (p) encaixar($2("palco"), $2("quadro"), $2("casas"), visual);
     }
     function laco(t) {
       if (!document.hidden) {
-        if (location.hash === "#jogo" && visual) visual.quadro(t / 1e3);
-        if (demo && $("regras").open) demo.passo(t / 1e3);
+        const tela = document.body.dataset.tela;
+        if (tela === "jogo" && visual) visual.quadro(t / 1e3);
+        if (tela === "aula") tutorial.quadro(t / 1e3);
+        if (tela === "inicio") abertura(t / 1e3);
+        if (demo && $2("regras").open) demo.passo(t / 1e3);
       }
       rolando = requestAnimationFrame(laco);
     }
     function mostrarRegras() {
       const d = cfg.demo;
-      const vis = new Visual2($("demo"), d.nivel, calmo, true);
-      $("regras").showModal();
-      const larg = Math.min($("demo").parentElement.clientWidth, 230);
+      const vis = new Visual2($2("demo"), d.nivel, calmo, true);
+      $2("regras").showModal();
+      const larg = Math.min($2("demo").parentElement.clientWidth, 230);
       const { w, h } = vis.medir(larg, 260);
-      Object.assign($("demo").style, { width: w + "px", height: h + "px" });
+      Object.assign($2("demo").style, { width: w + "px", height: h + "px" });
       let k = -1, troca = 0;
       demo = {
         passo(t) {
@@ -812,7 +1546,7 @@ dialog .botao {
             const sel = d.casas[k];
             vis.por({ v: d.v, notas: d.v.map(() => 0), sel, foco: null, ...regras.conferir(d.nivel, d.v) });
             vis.animar(sel);
-            $("demo-texto").textContent = d.falas[k];
+            $2("demo-texto").textContent = d.falas[k];
           }
           vis.quadro(t);
         }
@@ -822,57 +1556,81 @@ dialog .botao {
       const prox = NIVEIS2.findIndex((_, i2) => !dados.feitos["n" + i2]);
       const i = prox < 0 ? 0 : prox;
       const c = capitulo(i);
-      $("jogar").textContent = Object.keys(dados.feitos).length ? `Continuar: ${c.nome} ${i - c.de + 1}` : "Jogar";
-      $("jogar").onclick = () => {
+      const novo = !tutorial.comecou();
+      $2("jogar").innerHTML = novo ? "Começar<small>O jogo ensina enquanto você joga</small>" : Object.keys(dados.feitos).length ? `Continuar: ${c.nome} ${i - c.de + 1}` : "Jogar";
+      $2("aprender-abrir").classList.toggle("novidade", !novo && tutorial.basicas.some((a) => dados.aulas[a.id] !== tutorial.FEITA));
+      $2("jogar").onclick = () => {
         som.acordar();
         abrir("n" + i);
       };
-      $("dia").textContent = dados.feitos["d" + hoje()] ? "Desafio do dia: resolvido" : "Desafio do dia";
-      $("som").setAttribute("aria-pressed", dados.som);
-      $("som").setAttribute("aria-label", dados.som ? "Som ligado" : "Som desligado");
+      $2("dia").textContent = dados.feitos["d" + hoje()] ? "Desafio do dia: resolvido" : "Desafio do dia";
+      $2("som").setAttribute("aria-pressed", dados.som);
+      $2("som").setAttribute("aria-label", dados.som ? "Som ligado" : "Som desligado");
     }
     function pintarNiveis() {
-      $("lista").innerHTML = cfg.capitulos.map((c) => {
+      $2("lista").innerHTML = cfg.capitulos.map((c) => {
         var _a2;
         let feitos = 0, bolas = "";
         for (let i = c.de; i <= c.ate; i++) {
-          const ok = dados.feitos["n" + i], meio = !ok && ((_a2 = dados.partidas["n" + i]) == null ? void 0 : _a2.v.some((x) => x !== VAZIO));
+          const ok = dados.feitos["n" + i], meio = !ok && ((_a2 = dados.partidas["n" + i]) == null ? void 0 : _a2.v.some((x) => x !== VAZIO3));
           feitos += ok ? 1 : 0;
           bolas += `<button class="nivel${ok ? " ok" : meio ? " meio" : ""}" data-i="${i}" aria-label="${c.nome} ${i - c.de + 1}${ok ? ", resolvido" : meio ? ", em andamento" : ""}">${i - c.de + 1}</button>`;
         }
         return `<section><header><h2>${c.nome}</h2><span>${feitos} de ${c.ate - c.de + 1}</span></header><p>${c.texto}</p><div class="bolas">${bolas}</div></section>`;
       }).join("");
-      $("lista").querySelectorAll(".nivel").forEach((b) => {
+      $2("lista").querySelectorAll(".nivel").forEach((b) => {
         b.onclick = () => {
           som.acordar();
           abrir("n" + b.dataset.i);
         };
       });
     }
+    function pintarAprender() {
+      const item = (a) => {
+        const feita = dados.aulas[a.id] === tutorial.FEITA, c = a.antes ? capitulo(a.antes) : null;
+        return `<button class="aula${feita ? " ok" : ""}" data-id="${a.id}"><b>${feita ? "✓" : cfg.AULAS.indexOf(a) + 1}</b><span><strong>${a.nome}</strong>${a.resumo}${c ? `<em>${c.nome} ${a.antes - c.de + 1}</em>` : ""}</span></button>`;
+      };
+      const depois = cfg.AULAS.filter((a) => a.antes);
+      $2("aulas").innerHTML = `<section><h2>O básico</h2>${tutorial.basicas.map(item).join("")}</section>` + (depois.length ? `<section><h2>Mais adiante</h2>${depois.map(item).join("")}</section>` : "");
+      $2("aulas").querySelectorAll(".aula").forEach((b) => {
+        b.onclick = () => {
+          som.acordar();
+          const a = cfg.AULAS.find((x) => x.id === b.dataset.id), voltar = () => ir("aprender");
+          const lista = a.antes ? [a] : tutorial.basicas.slice(tutorial.basicas.indexOf(a));
+          tutorial.comecar(lista, { texto: "Concluir", pular: false, aoTerminar: voltar, aoSair: voltar });
+        };
+      });
+    }
+    const TELAS = ["inicio", "niveis", "jogo", "aula", "aprender"];
     function ir(tela) {
       if (location.hash !== "#" + tela) location.hash = tela;
       else mostrar();
     }
     function mostrar() {
       let tela = location.hash.slice(1);
-      if (!["inicio", "niveis", "jogo"].includes(tela)) tela = "inicio";
+      if (!TELAS.includes(tela) || tela === "aula" && !tutorial.ativo()) tela = "inicio";
       if (tela === "jogo" && !p) return abrir("n" + Math.min(dados.ultimo, NIVEIS2.length - 1));
       document.body.dataset.tela = tela;
-      for (const t of ["inicio", "niveis", "jogo"]) $(t).hidden = t !== tela;
+      for (const t of TELAS) $2(t).hidden = t !== tela;
       if (tela === "inicio") pintarInicio();
       if (tela === "niveis") pintarNiveis();
+      if (tela === "aprender") pintarAprender();
+      if (tela === "aula") requestAnimationFrame(tutorial.ajustar);
       if (tela === "jogo") requestAnimationFrame(ajustar);
       else {
         clearTimeout(esperaFim);
+        clearTimeout(esperaAjuda);
       }
-      $(tela).scrollTop = 0;
+      $2(tela).scrollTop = 0;
     }
-    $("dia").onclick = () => {
+    const tutorial = criarTutorial({ cfg, calmo, som, dados, gravar, ir });
+    const abertura = criarAbertura($2("vida"), cfg.cena, calmo);
+    $2("dia").onclick = () => {
       som.acordar();
       abrir("d" + hoje());
     };
-    $("ver-niveis").onclick = () => ir("niveis");
-    $("som").onclick = () => {
+    $2("ver-niveis").onclick = () => ir("niveis");
+    $2("som").onclick = () => {
       dados.som = !dados.som;
       gravar();
       pintarInicio();
@@ -880,7 +1638,11 @@ dialog .botao {
       som.tocar("tocar", 3);
     };
     document.querySelectorAll("[data-ir]").forEach((b) => {
-      b.onclick = () => ir(b.dataset.ir);
+      b.onclick = () => {
+        var _a2;
+        (_a2 = b.closest("dialog")) == null ? void 0 : _a2.close();
+        ir(b.dataset.ir);
+      };
     });
     document.querySelectorAll("[data-regras]").forEach((b) => {
       b.onclick = mostrarRegras;
@@ -888,10 +1650,10 @@ dialog .botao {
     document.querySelectorAll("[data-fechar]").forEach((b) => {
       b.onclick = () => b.closest("dialog").close();
     });
-    $("regras").addEventListener("close", () => {
+    $2("regras").addEventListener("close", () => {
       demo = null;
     });
-    $("desfazer").onclick = () => {
+    $2("desfazer").onclick = () => {
       const a = p.passado.pop();
       if (!a) return avisar("Nada para desfazer.");
       p.v = a.v;
@@ -901,29 +1663,35 @@ dialog .botao {
       dados.partidas[p.chave] = { v: p.v, notas: p.notas };
       gravar();
       atualizar();
+      oferecerAjuda();
       som.tocar("apagar");
     };
-    $("anotar").onclick = () => {
+    $2("anotar").onclick = () => {
       p.anotar = !p.anotar;
       atualizar();
     };
-    $("dica").onclick = dica;
-    $("limpar").onclick = () => {
-      if (p.v.every((x) => x === VAZIO) && p.notas.every((x) => !x)) return;
+    $2("dica").onclick = dica;
+    $2("limpar").onclick = () => {
+      if (p.v.every((x) => x === VAZIO3) && p.notas.every((x) => !x)) return;
       mudar(() => {
-        p.v.fill(VAZIO);
+        p.v.fill(VAZIO3);
         p.notas.fill(0);
         p.sel = -1;
       });
       avisar("Tabuleiro limpo. Desfazer traz tudo de volta.");
     };
     addEventListener("keydown", (e) => {
-      var _a2;
+      var _a2, _b;
+      if (document.body.dataset.tela === "aula") {
+        const v = (_a2 = cfg.atalho) == null ? void 0 : _a2.call(cfg, e.key, 9);
+        if (v !== void 0) tutorial.tecla(v);
+        return;
+      }
       if (document.body.dataset.tela !== "jogo" || document.querySelector("dialog[open]")) return;
-      if (e.key === "Backspace" || e.key === "Delete") colocar(VAZIO);
-      else if (e.key === "z" && (e.ctrlKey || e.metaKey)) $("desfazer").click();
+      if (e.key === "Backspace" || e.key === "Delete") colocar(VAZIO3);
+      else if (e.key === "z" && (e.ctrlKey || e.metaKey)) $2("desfazer").click();
       else {
-        const v = (_a2 = cfg.atalho) == null ? void 0 : _a2.call(cfg, e.key, p.nivel.n);
+        const v = (_b = cfg.atalho) == null ? void 0 : _b.call(cfg, e.key, p.nivel.n);
         if (v !== void 0) colocar(v);
       }
     });
@@ -931,28 +1699,224 @@ dialog .botao {
       const janela = document.querySelector("dialog[open]"), tela = document.body.dataset.tela;
       if (janela) janela.close();
       else if (tela === "jogo") ir("niveis");
-      else if (tela === "niveis") ir("inicio");
+      else if (tela === "aula") tutorial.sair();
+      else if (tela === "niveis" || tela === "aprender") ir("inicio");
       else return;
       e.preventDefault();
     });
     addEventListener("hashchange", mostrar);
-    new ResizeObserver(ajustar).observe($("palco"));
+    new ResizeObserver(ajustar).observe($2("palco"));
     cfg.pronto.then(() => {
       mostrar();
       rolando || (rolando = requestAnimationFrame(laco));
     });
   }
 
+  // src/quadro.js
+  var carregar = (mapa) => {
+    const img2 = {};
+    const pronto2 = Promise.all(Object.entries(mapa).map(([nome, src]) => new Promise((ok) => {
+      const i = new Image();
+      i.onload = i.onerror = () => ok();
+      i.src = src;
+      img2[nome] = i;
+    })));
+    return { img: img2, pronto: pronto2 };
+  };
+  var limitar = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+  var suave = (x) => {
+    x = limitar(x);
+    return x * x * (3 - 2 * x);
+  };
+  var quique = (x) => {
+    x = limitar(x);
+    return x >= 1 ? 1 : 1 + 2.2 * (x - 1) ** 3 + 1.2 * (x - 1) ** 2;
+  };
+  var sorteio = (semente) => () => {
+    semente = (semente * 16807 + 11) % 2147483647;
+    return semente / 2147483647;
+  };
+  var _a;
+  (_a = CanvasRenderingContext2D.prototype).roundRect ?? (_a.roundRect = function(x, y, w, h, r2) {
+    const [a, b, c, d] = Array.isArray(r2) ? r2 : [r2, r2, r2, r2];
+    this.moveTo(x + a, y);
+    this.arcTo(x + w, y, x + w, y + h, b);
+    this.arcTo(x + w, y + h, x, y + h, c);
+    this.arcTo(x, y + h, x, y, d);
+    this.arcTo(x, y, x + w, y, a);
+    this.closePath();
+  });
+  var Quadro = class {
+    constructor(canvas, nivel, calmo) {
+      this.canvas = canvas;
+      this.g = canvas.getContext("2d");
+      this.nivel = nivel;
+      this.n = nivel.n;
+      this.calmo = calmo;
+      this.t = 0;
+      this.e = null;
+      this.particulas = [];
+    }
+    dimensionar(w, h) {
+      const d = Math.min(2, window.devicePixelRatio || 1);
+      this.w = Math.round(w);
+      this.h = Math.round(h);
+      this.canvas.width = this.w * d;
+      this.canvas.height = this.h * d;
+      this.g.setTransform(d, 0, 0, d, 0, 0);
+      return { w: this.w, h: this.h };
+    }
+    por(estado) {
+      this.antes = this.e;
+      this.e = { ...estado, v: [...estado.v], notas: [...estado.notas] };
+    }
+    quadro(t) {
+      this.dt = limitar(t - this.t, 0, 0.05);
+      this.t = t;
+      if (!this.e || !this.w) return;
+      this.g.clearRect(0, 0, this.w, this.h);
+      this.desenhar();
+    }
+    caixa(x, y, w, h, r2) {
+      const g = this.g;
+      g.beginPath();
+      g.roundRect(x, y, w, h, r2);
+    }
+    sprite(im, x, y, tam, giro = 0, alfa = 1, porAltura = false) {
+      if (!(im == null ? void 0 : im.naturalWidth)) return;
+      const k = tam / (porAltura ? im.naturalHeight : Math.max(im.naturalWidth, im.naturalHeight));
+      const w = im.naturalWidth * k, h = im.naturalHeight * k, g = this.g;
+      g.save();
+      g.globalAlpha *= alfa;
+      g.translate(x, y);
+      if (giro) g.rotate(giro);
+      g.drawImage(im, -w / 2, -h / 2, w, h);
+      g.restore();
+    }
+    texto(s, x, y, tam, cor, contorno, larg = 4, peso = 700, fonte = this.fonte) {
+      const g = this.g;
+      g.font = `${peso} ${tam}px ${fonte}`;
+      g.textAlign = "center";
+      g.textBaseline = "middle";
+      if (contorno) {
+        g.lineJoin = "round";
+        g.strokeStyle = contorno;
+        g.lineWidth = larg;
+        g.strokeText(s, x, y);
+      }
+      g.fillStyle = cor;
+      g.fillText(s, x, y);
+    }
+    etiqueta(s, x, y, tam, fundo, cor) {
+      const g = this.g;
+      g.font = `700 ${tam}px ${this.fonte}`;
+      const w = g.measureText(s).width + tam * 1.1, h = tam * 1.65;
+      x = limitar(x, w / 2 + 2, this.w - w / 2 - 2);
+      y = limitar(y, h / 2 + 2, this.h - h / 2 - 2);
+      this.caixa(x - w / 2, y - h / 2, w, h, h / 2);
+      g.fillStyle = fundo;
+      g.fill();
+      this.texto(s, x, y + 0.5, tam, cor);
+    }
+    soltar(lista) {
+      if (!this.calmo) this.particulas.push(...lista.map((q) => ({ t0: this.t, vida: 1, g: 0, ...q })));
+    }
+    andarParticulas() {
+      const g = this.g;
+      this.particulas = this.particulas.filter((q) => this.t - q.t0 < q.vida);
+      for (const q of this.particulas) {
+        const k = (this.t - q.t0) / q.vida;
+        if (k < 0) continue;
+        q.vy += q.g * this.dt;
+        q.x += q.vx * this.dt;
+        q.y += q.vy * this.dt;
+        g.globalAlpha = q.vida > 0 ? Math.min(1, (1 - k) * 2) : 1;
+        g.fillStyle = q.cor;
+        if (q.papel) {
+          g.save();
+          g.translate(q.x, q.y);
+          g.rotate(q.giro + this.t * q.gira);
+          g.scale(1, Math.cos(this.t * 5 + q.giro));
+          g.fillRect(-q.r, -q.r * 0.6, q.r * 2, q.r * 1.2);
+          g.restore();
+        } else {
+          g.beginPath();
+          g.arc(q.x, q.y, q.r * (1 - k * 0.5), 0, 7);
+          g.fill();
+        }
+      }
+      g.globalAlpha = 1;
+    }
+  };
+
+  // src/cena.js
+  var TORRES = [[188, 608, 108, 0], [744, 701, 128, 0.9], [346, 727, 58, 1.7], [632, 830, 58, 2.3], [784, 1061, 40, 0.5]];
+  var r = sorteio(12);
+  var ESTRELAS = Array.from({ length: 34 }, () => [r() * 900, 40 + r() * 460, 1.6 + r() * 2.2, r() * 6, 0.6 + r() * 1.6]);
+  function cena(g, t) {
+    for (const [x, y, tam, fase, vel] of ESTRELAS) {
+      if (Math.hypot(x - 290, y - 192) < 85) continue;
+      g.fillStyle = `rgba(255,240,225,${0.15 + 0.75 * Math.abs(Math.sin(t * vel * 0.6 + fase))})`;
+      g.beginPath();
+      g.arc(x, y, tam, 0, 7);
+      g.fill();
+    }
+    const c = t % 9;
+    if (c < 0.9) {
+      const s = c / 0.9, x = 820 - s * 420, y = 90 + s * 190, l = g.createLinearGradient(x, y, x + 120, y - 54);
+      l.addColorStop(0, `rgba(255,244,230,${Math.sin(Math.PI * s)})`);
+      l.addColorStop(1, "rgba(255,244,230,0)");
+      g.strokeStyle = l;
+      g.lineWidth = 4;
+      g.lineCap = "round";
+      g.beginPath();
+      g.moveTo(x, y);
+      g.lineTo(x + 120, y - 54);
+      g.stroke();
+    }
+    const a = t * 26 % 1300 - 150, b = 470 - a * 0.05;
+    g.fillStyle = "rgba(210,200,255,.75)";
+    g.beginPath();
+    g.arc(a, b, 2.6, 0, 7);
+    g.fill();
+    if (t % 1.2 < 0.18) {
+      g.fillStyle = "rgba(255,90,80,.95)";
+      g.beginPath();
+      g.arc(a - 7, b + 1, 4.5, 0, 7);
+      g.fill();
+    }
+    for (const [x, y, alc, fase] of TORRES) {
+      const pisca = 0.5 + 0.5 * Math.sin(t * 3 + fase * 3);
+      const h = g.createRadialGradient(x, y, 1, x, y, alc * 0.32);
+      h.addColorStop(0, `rgba(255,120,104,${0.45 + pisca * 0.5})`);
+      h.addColorStop(1, "rgba(255,120,104,0)");
+      g.fillStyle = h;
+      g.beginPath();
+      g.arc(x, y, alc * 0.32, 0, 7);
+      g.fill();
+      for (let k = 0; k < 3; k++) {
+        const s = (t * 0.34 + k / 3 + fase) % 1;
+        g.strokeStyle = `rgba(255,154,139,${0.85 * (1 - s) * Math.min(1, s * 6)})`;
+        g.lineWidth = 2 + alc * 0.022;
+        for (const lado of [0, Math.PI]) {
+          g.beginPath();
+          g.arc(x, y, alc * (0.2 + s), lado - 0.95, lado + 0.95);
+          g.stroke();
+        }
+      }
+    }
+  }
+
   // src/niveis.js
   var NIVEIS = [
-    { "n": 4, "grau": 1, "passos": 3, "pistas": { "3": 0, "4": 1, "8": 0, "14": 1, "15": 1 }, "solucao": [1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0], "dicas": [[6, [3, 4]], [0, [3, 8]], [11, [3, 8]], [13, [4, 8]]] },
-    { "n": 4, "grau": 1, "passos": 11, "pistas": { "0": 2, "2": 2, "3": 1, "5": 3, "6": 2, "12": 2, "13": 2, "15": 1 }, "solucao": [0, 1, 0, 0, 0, 0, 0, 1, 2, 0, 0, 0, 0, 0, 3, 0], "dicas": [[7, [15]], [8, [0, 6, 15]], [14, [2, 12, 15]], [1, [3]]] },
-    { "n": 5, "grau": 1, "passos": 7, "pistas": { "2": 2, "4": 2, "12": 3, "13": 5, "14": 2, "21": 3 }, "solucao": [0, 0, 0, 2, 0, 0, 0, 3, 0, 0, 3, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 3], "dicas": [[10, [13]], [3, [12, 13]], [7, [4, 12, 13]], [16, [12, 13]], [24, [12, 13]]] },
-    { "n": 5, "grau": 1, "passos": 9, "pistas": { "6": 4, "9": 3, "11": 4, "13": 3, "14": 2, "20": 2, "22": 1 }, "solucao": [0, 0, 3, 0, 0, 0, 0, 0, 3, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 3, 0, 0, 0], "dicas": [[10, [6, 13, 14]], [2, [9, 11]], [8, [6, 11]], [19, [9, 22]], [21, [6, 22]]] },
-    { "n": 5, "grau": 1, "passos": 13, "pistas": { "0": 2, "3": 3, "4": 3, "6": 4, "7": 3, "10": 3, "11": 4, "12": 4, "18": 3 }, "solucao": [0, 0, 3, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 3, 0, 3, 0, 0, 0, 0, 0, 3, 0, 0, 0], "dicas": [[15, [0, 3]], [13, [3, 4, 10]], [2, [4, 11]], [21, [10, 11]], [9, [3, 6, 10]]] },
-    { "n": 5, "grau": 1, "passos": 17, "pistas": { "6": 3, "12": 4, "13": 2, "15": 1, "19": 2, "20": 1, "21": 1, "23": 2, "24": 3 }, "solucao": [3, 0, 0, 0, 0, 0, 0, 0, 0, 3, 0, 1, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0], "dicas": [[9, [6, 24]], [22, [13, 24]], [11, [13, 20]], [18, [21, 24]], [0, [6, 15, 20]]] },
-    { "n": 5, "grau": 1, "passos": 18, "pistas": { "0": 1, "4": 2, "5": 3, "6": 2, "9": 2, "14": 2, "15": 1, "18": 3, "19": 2, "21": 1, "22": 2 }, "solucao": [0, 3, 0, 0, 0, 0, 0, 0, 3, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 3], "dicas": [[8, [5, 18]], [10, [0, 18]], [17, [15, 19]], [24, [9, 19]], [1, [4, 5, 18]]] },
-    { "n": 5, "grau": 1, "passos": 21, "pistas": { "3": 2, "7": 3, "8": 4, "10": 2, "11": 3, "12": 3, "15": 2, "22": 2, "24": 1 }, "solucao": [0, 0, 0, 0, 2, 3, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 3, 0, 0, 0, 1, 0, 0, 0], "dicas": [[17, [8, 12]], [13, [3, 10, 11]], [4, [7, 8, 22]], [5, [8, 22]], [21, [12, 15, 22]]] },
+    { "n": 4, "grau": 1, "passos": 2, "pistas": { "1": 1, "3": 0, "4": 1, "8": 0, "14": 1, "15": 1 }, "solucao": [1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0], "dicas": [[6, [3]], [11, [3]], [0, [3, 8]], [13, [8]]], "suave": 1 },
+    { "n": 4, "grau": 1, "passos": 6, "pistas": { "0": 2, "2": 2, "3": 1, "4": 1, "5": 3, "6": 2, "12": 2, "13": 2, "15": 1 }, "solucao": [0, 1, 0, 0, 0, 0, 0, 1, 2, 0, 0, 0, 0, 0, 3, 0], "dicas": [[1, [3]], [7, [4, 15]], [14, [2]], [8, [0, 6]]], "suave": 1 },
+    { "n": 5, "grau": 1, "passos": 5, "pistas": { "0": 2, "2": 2, "4": 2, "8": 2, "12": 3, "13": 5, "14": 2, "21": 3 }, "solucao": [0, 0, 0, 2, 0, 0, 0, 3, 0, 0, 3, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 3], "dicas": [[10, [13]], [16, [8, 13]], [3, [12, 13]], [7, [2, 4, 13]], [24, [12, 13]]], "suave": 1 },
+    { "n": 5, "grau": 1, "passos": 7, "pistas": { "0": 2, "6": 4, "9": 3, "11": 4, "13": 3, "14": 2, "20": 2, "22": 1, "24": 2 }, "solucao": [0, 0, 3, 0, 0, 0, 0, 0, 3, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 3, 0, 0, 0], "dicas": [[19, [9, 22, 24]], [21, [24]], [10, [0, 13, 22]], [2, [0, 9, 11]], [8, [6, 9, 11, 22]]], "suave": 1 },
+    { "n": 5, "grau": 1, "passos": 7, "pistas": { "0": 2, "1": 1, "3": 3, "4": 3, "6": 4, "7": 3, "10": 3, "11": 4, "12": 4, "18": 3 }, "solucao": [0, 0, 3, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 3, 0, 3, 0, 0, 0, 0, 0, 3, 0, 0, 0], "dicas": [[15, [0, 1]], [13, [3, 4, 10]], [21, [10]], [9, [1, 3, 4, 18]], [2, [0, 11]]], "suave": 1 },
+    { "n": 5, "grau": 1, "passos": 7, "pistas": { "6": 3, "12": 4, "13": 2, "15": 1, "19": 2, "20": 1, "21": 1, "23": 2, "24": 3 }, "solucao": [3, 0, 0, 0, 0, 0, 0, 0, 0, 3, 0, 1, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0], "dicas": [[9, [6]], [18, [21, 24]], [22, [13, 24]], [11, [6, 20, 21, 23]], [0, [6, 15]]], "suave": 1 },
+    { "n": 5, "grau": 1, "passos": 5, "pistas": { "0": 1, "4": 2, "5": 3, "6": 2, "9": 2, "14": 2, "15": 1, "18": 3, "19": 2, "21": 1, "22": 2 }, "solucao": [0, 3, 0, 0, 0, 0, 0, 0, 3, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 3], "dicas": [[17, [15]], [10, [0]], [24, [21]], [1, [4]], [8, [4, 19]]], "suave": 1 },
+    { "n": 5, "grau": 1, "passos": 8, "pistas": { "3": 2, "7": 3, "8": 4, "10": 2, "11": 3, "12": 3, "15": 2, "20": 3, "22": 2, "24": 1 }, "solucao": [0, 0, 0, 0, 2, 3, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 3, 0, 0, 0, 1, 0, 0, 0], "dicas": [[5, [20]], [13, [3, 10]], [17, [20]], [21, [10, 12, 15, 20]], [4, [3, 7, 8, 10, 11, 12]]], "suave": 1 },
     { "n": 5, "grau": 2, "passos": 7, "pistas": { "13": 1, "18": 2, "21": 3, "22": 2 }, "solucao": [0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 3, 0, 0, 0, 2, 0, 0, 0, 1, 0, 0, 0, 0], "dicas": [[3, [13, 21]], [9, [13, 21]], [12, [13, 21]], [16, [13, 18, 21]], [20, [13, 21, 22]]] },
     { "n": 5, "grau": 2, "passos": 14, "pistas": { "0": 1, "3": 2, "5": 3, "10": 2, "13": 4, "18": 3, "19": 2 }, "solucao": [0, 0, 3, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 2, 0, 3, 0, 0, 0, 3, 0, 0, 0, 0], "dicas": [[8, [0, 18, 19]], [2, [5, 13]], [14, [3, 5, 18]], [16, [5, 13]], [20, [5]]] },
     { "n": 5, "grau": 2, "passos": 15, "pistas": { "0": 2, "1": 3, "3": 2, "6": 4, "14": 2, "17": 2, "21": 2 }, "solucao": [0, 0, 2, 0, 0, 0, 0, 0, 2, 0, 3, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 2], "dicas": [[2, [1, 6, 17]], [16, [1, 6, 17]], [24, [1, 14, 17]], [10, [6, 21]], [8, [1, 6, 21]]] },
@@ -1036,7 +2000,7 @@ dialog .botao {
   // src/regras.js
   var regras_exports = {};
   __export(regras_exports, {
-    VAZIO: () => VAZIO2,
+    VAZIO: () => VAZIO4,
     alcance: () => alcance,
     chegam: () => chegam,
     conferir: () => conferir,
@@ -1044,15 +2008,15 @@ dialog .botao {
     editavel: () => editavel,
     linhaColuna: () => linhaColuna
   });
-  var VAZIO2 = -1;
+  var VAZIO4 = -1;
   var distancia = (n, a, b) => Math.abs(Math.floor(a / n) - Math.floor(b / n)) + Math.abs(a % n - b % n);
   var alcance = (n, v, j) => v[j] > 0 ? v.map((_, k) => k).filter((k) => distancia(n, j, k) <= v[j]) : [];
   var chegam = (n, v, j) => v.map((_, k) => k).filter((k) => v[k] > 0 && distancia(n, j, k) <= v[k]);
   function linhaColuna(n, j) {
-    const r = Math.floor(j / n), c = j % n, s = [];
+    const r2 = Math.floor(j / n), c = j % n, s = [];
     for (let k = 0; k < n; k++) {
-      if (k !== c) s.push(r * n + k);
-      if (k !== r) s.push(k * n + c);
+      if (k !== c) s.push(r2 * n + k);
+      if (k !== r2) s.push(k * n + c);
     }
     return s;
   }
@@ -1068,143 +2032,6 @@ dialog .botao {
     return { repetidas, estados, sinais, completo, ok: antenas.length === n && !repetidas.size && Object.values(estados).every((e) => e === "ok") };
   }
   var editavel = ({ pistas }, j) => pistas[j] === void 0;
-
-  // src/quadro.js
-  var carregar = (mapa) => {
-    const img2 = {};
-    const pronto2 = Promise.all(Object.entries(mapa).map(([nome, src]) => new Promise((ok) => {
-      const i = new Image();
-      i.onload = i.onerror = () => ok();
-      i.src = src;
-      img2[nome] = i;
-    })));
-    return { img: img2, pronto: pronto2 };
-  };
-  var limitar = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
-  var suave = (x) => {
-    x = limitar(x);
-    return x * x * (3 - 2 * x);
-  };
-  var quique = (x) => {
-    x = limitar(x);
-    return x >= 1 ? 1 : 1 + 2.2 * (x - 1) ** 3 + 1.2 * (x - 1) ** 2;
-  };
-  var sorteio = (semente) => () => {
-    semente = (semente * 16807 + 11) % 2147483647;
-    return semente / 2147483647;
-  };
-  var _a;
-  (_a = CanvasRenderingContext2D.prototype).roundRect ?? (_a.roundRect = function(x, y, w, h, r) {
-    const [a, b, c, d] = Array.isArray(r) ? r : [r, r, r, r];
-    this.moveTo(x + a, y);
-    this.arcTo(x + w, y, x + w, y + h, b);
-    this.arcTo(x + w, y + h, x, y + h, c);
-    this.arcTo(x, y + h, x, y, d);
-    this.arcTo(x, y, x + w, y, a);
-    this.closePath();
-  });
-  var Quadro = class {
-    constructor(canvas, nivel, calmo) {
-      this.canvas = canvas;
-      this.g = canvas.getContext("2d");
-      this.nivel = nivel;
-      this.n = nivel.n;
-      this.calmo = calmo;
-      this.t = 0;
-      this.e = null;
-      this.particulas = [];
-    }
-    dimensionar(w, h) {
-      const d = Math.min(2, window.devicePixelRatio || 1);
-      this.w = Math.round(w);
-      this.h = Math.round(h);
-      this.canvas.width = this.w * d;
-      this.canvas.height = this.h * d;
-      this.g.setTransform(d, 0, 0, d, 0, 0);
-      return { w: this.w, h: this.h };
-    }
-    por(estado) {
-      this.antes = this.e;
-      this.e = { ...estado, v: [...estado.v], notas: [...estado.notas] };
-    }
-    quadro(t) {
-      this.dt = limitar(t - this.t, 0, 0.05);
-      this.t = t;
-      if (!this.e || !this.w) return;
-      this.g.clearRect(0, 0, this.w, this.h);
-      this.desenhar();
-    }
-    caixa(x, y, w, h, r) {
-      const g = this.g;
-      g.beginPath();
-      g.roundRect(x, y, w, h, r);
-    }
-    sprite(im, x, y, tam, giro = 0, alfa = 1, porAltura = false) {
-      if (!(im == null ? void 0 : im.naturalWidth)) return;
-      const k = tam / (porAltura ? im.naturalHeight : Math.max(im.naturalWidth, im.naturalHeight));
-      const w = im.naturalWidth * k, h = im.naturalHeight * k, g = this.g;
-      g.save();
-      g.globalAlpha *= alfa;
-      g.translate(x, y);
-      if (giro) g.rotate(giro);
-      g.drawImage(im, -w / 2, -h / 2, w, h);
-      g.restore();
-    }
-    texto(s, x, y, tam, cor, contorno, larg = 4, peso = 700, fonte = this.fonte) {
-      const g = this.g;
-      g.font = `${peso} ${tam}px ${fonte}`;
-      g.textAlign = "center";
-      g.textBaseline = "middle";
-      if (contorno) {
-        g.lineJoin = "round";
-        g.strokeStyle = contorno;
-        g.lineWidth = larg;
-        g.strokeText(s, x, y);
-      }
-      g.fillStyle = cor;
-      g.fillText(s, x, y);
-    }
-    etiqueta(s, x, y, tam, fundo, cor) {
-      const g = this.g;
-      g.font = `700 ${tam}px ${this.fonte}`;
-      const w = g.measureText(s).width + tam * 1.1, h = tam * 1.65;
-      x = limitar(x, w / 2 + 2, this.w - w / 2 - 2);
-      y = limitar(y, h / 2 + 2, this.h - h / 2 - 2);
-      this.caixa(x - w / 2, y - h / 2, w, h, h / 2);
-      g.fillStyle = fundo;
-      g.fill();
-      this.texto(s, x, y + 0.5, tam, cor);
-    }
-    soltar(lista) {
-      if (!this.calmo) this.particulas.push(...lista.map((q) => ({ t0: this.t, vida: 1, g: 0, ...q })));
-    }
-    andarParticulas() {
-      const g = this.g;
-      this.particulas = this.particulas.filter((q) => this.t - q.t0 < q.vida);
-      for (const q of this.particulas) {
-        const k = (this.t - q.t0) / q.vida;
-        if (k < 0) continue;
-        q.vy += q.g * this.dt;
-        q.x += q.vx * this.dt;
-        q.y += q.vy * this.dt;
-        g.globalAlpha = q.vida > 0 ? Math.min(1, (1 - k) * 2) : 1;
-        g.fillStyle = q.cor;
-        if (q.papel) {
-          g.save();
-          g.translate(q.x, q.y);
-          g.rotate(q.giro + this.t * q.gira);
-          g.scale(1, Math.cos(this.t * 5 + q.giro));
-          g.fillRect(-q.r, -q.r * 0.6, q.r * 2, q.r * 1.2);
-          g.restore();
-        } else {
-          g.beginPath();
-          g.arc(q.x, q.y, q.r * (1 - k * 0.5), 0, 7);
-          g.fill();
-        }
-      }
-      g.globalAlpha = 1;
-    }
-  };
 
   // assets/antena1.webp
   var antena1_default = "data:image/webp;base64,UklGRtY7AABXRUJQVlA4WAoAAAAQAAAADQEAPwEAQUxQSDATAAANHDJhiOmfm0uAiJgApC4nfWHbtrht/X/3884IbdexHTOHsbEdThpqUm5TblZz9MPMzLDFzMyfT9tFxdWVlFJ2mDlxYofZHFuypJn32cg7IFl6R8faiogJoGTbdttWuvcBoKKz5z+9ylUOskQBeO9Wkm2xg9+MiAlAoc4G40MpiVAnogH+dvbAiOe02qZS+Ob0JK1CEOUTTx/dx2u3KslFAFAKGOig0MkU57lqqLi/QxREVjcYSaIhRIgwp6u++EBxvTXLsBUZ8KKYgAZr0bsFjIgehzpOq71KKUgGY1ozi0BUzNG8pwrKnPXVR2l/azlNZunEvC05JAGbKaXQO+YezC7v8dbGqOwyxVwmrnrHZ3mzXW2i+jkAVmV/ixHKGzMjVSbH19N+u2neFOxJzU8DZLvJYGtLPfQNYNo+pn5kZJf6qY7PZp0kKwXfznS/OTVMaKIfNDq8QRZWNH0bkHa3s+jNAn0enf3EyEkb4Zp2fzs3BUV/19hMm8iSpYrrcr+qMrcInYaG6wlIroxrpz08dWvl3DQy0waWafSrYXMnd0+uUx8YbnNyWC5xPW5zY5hbzAODvXnWpIoFplX0jFZw1rjsqJwZjCXYJHNfdfWBWScLQYYlMpuJAc4Y15IRBsUikJgMEUAbliQr5qSWkVfNzWFWh4UwIdGwkFRTMDdpWGACZFwIoWAKDKxxRiKW8l9B5Li4rAnGshCa1ECNDNCJnJZBY0RTinHBOayoa70MCHJacGA8nCFNZRFCoyVoZI6GbhJ3ywjrZgobmH4mROWJS+jdBMA5MDrAwsLX6yWcTxMhI0a2qsJQp41dL6pAQmloekVHmPZpAWcKQLeh8WNGR9N0c73jOYOtEGNbzymaue3ztfzDCRB5eIiQULa8jg6NjGyG0Z1n0YtzV66ijyNSy57y8NTqbuC82ds16sFTwC1jeOOtFvrc+Lzlt6m/dBqyZRsftI8WHab+tOU3qb6fYUglMkZ4/lDD5IHdzr7ncHBm8zIRQxyHhu4Rnvb35Jek41sLs4SS1mOEeKl077CYHtb2FX95LRDAyQKjXOfKaHB23uynL/zxbiCpnBKHCfOpujrQArvn1Wf8z5dikYMFRoyzjoeu5iG26fmel+L330pGpIk0jPV8mN2VQ/XpyS7Vn+oaBKdiGO12/PBeRd48l0svhwCTGQzjrfZ6bD2m22e79NvhbAnbjEGv59PRH+7SpZdDxTRh4KO98eETv7VIxNjP74+f+HOeMPr1vLNLr87h02n9iSN+AAZ56aX8AHDapSPGVoA5B4K8NA9NU9ey2IndfemsmXA5Rmb6T04D5pp/czxr4icsxqXypyYAmF3L/mcsa+AlalymrsS95vMX9mUrB0bIjCoQq7qaLdMnShsXYagQymSr+BCxbarGkG2CS8MOMNLIFdfhdHBxaeWSYQcYw8Gws8Ugp0gqtxrmzhs7dW5Ql5xNK1uC4WzYOTX9V+tRWnPwr4c1K5zOliFdhNM59dM2gKmbxX9oEpNKSFfhSnN4zIvJLiKpXGqbi3tjm/de1Cv3pVuWhXq/0euBQU6GnUv1IwoqL7mmRwS1ablo+sUJYP78/+125zqU8SuU8SOWVsAw0nolpFP4J1IAoise/m3fDMl+lK98cc71/9+R8ERwZGgxwYdZTbiX5vVOuGKQUzxl+/ELy4DWJz/7X0+GVDHpkctw2qnWUIDi465cGzZ8nLccACp+aNceLwQH1qyScQeqmFAhBddMLmBa3uiR5D1oWbDdE6tsW7PiCQeYtooT7iSRU0RmvMUbMgqz6pYX4SBZk5hUxA4ESQqwO1u4SbO3cImtEJGkF0mkILAeGVAbtgOkgK8MFwZsb4YhFT4yQc+FdGAm8kUwnMNpeCfyTbfJya1lqKQHw43JtjdIkS1mPXIpndgShoI9kJuQSPmQfYYeM0jFTkibQmF5cB3PZHwQ0i9ilXablpNpQ2l7IHZhSPbGBL+FVBFYr4R0MljlNWa5MCPj3mQmTH6xCqRZLsm0fYnUpV2UV/V5s2UIgZDIG6fCQiGkmzkvXoTLqlfGPu/1wiz8Mm0VgbUITkI6wCJD4VLMeH5NGm5Dq59r3/7WLQ/S8ItJBdIjtkKqknEnZ+m06rfgVURbf8L85bQrMuxsCbK1yOXC404hW+Ucfhl+hh8+esUVmPwiVukyS0PVtfaDweE0AFE2roqkVJX1viA687g7/y2DVKxJtqmq+P01l7q7T48hNG1CRaxi4Q/CaXfEfjFBKXWJhQoo6dzYRrevhu5ALaQqbPjEcC0g/XImklrkMTZtdkttEo5Ga58iglwwQ76FLJUuC8MVQGYIzrEffu+qBFA57pOQrkIRVpmwPEQ0i23TnfvQ9625e/nc6Zsdwz6VjrkTUBuwvWQ0C+QflXfNamhuvntV+rSwN8kqEqJh3KEhdslyVdOYVBFJLSKBrBrhaOlM+P19M3YlSAjAjMfuq005LNpy/pJkEsxEROG516DXzCIr2a3a0hkCMUimJsYlHMvWraljYhAYICsB3WZS2VeSFaUxI5cQrwzDT6OsxAAAgpaTgPrMjw7GV61bUFcmcifHmfUI5HAKuPbRwYTR+Njy/KTLBMdhALhz7lrfyZ9aLvIRgfXIcHBOX/7w5cq8RFKPhAOxCvJ6ZVxhH7xSvziSNxia7AMI6sTv3R0uXd3ZGo9SXmA9YmmoUnC22VSMH0byi08Pj/zAz1T6lBzKSGkxbElUWykc7l5PCpaCwFJCVNZFVERSi1yyCwmhSEI5/PbMB/w58uYtyWDGvS0/2EaKy/97wSYmBjGYEH/wyZhCkK1X0oWzrcLNmx3+vDoIZ+beaUuE4sh+wAaYGQDLayOPTNEzdkEO7ADb8OcyXFMpQzkKjwwBJZHUIiIHt8LBtBxM+DvhTsCB2QNiaRWItQhO0gWRSkgHv6U7yYbKe8RyYGgxS0OVceHsIhXxx3JHJtQC0oOQKiKpRWBSpd0wKcJph2TMH69MKhB7MBy02Um6YIJSSIdbtf4MuSM4CkgPgjXL2Y2zYTucain1Y2TQAzkQ2EPI1rSsHn/3+1q93X7VdCelQQoB6SEAkjf7H/q2LiN38sa/lsI9gaEkht+sSUyqlAs/Jz78qzeqXVkf/iq8mgS1Da8ZQygYeszSUMmsANbB5a6uvAfPBjsERnYh2fCBrzW5upTyJihrkjXLcmFxyAdYpiuGd4MdbPILuuU2yXGFdJeKZIngu2AVQ4+ZhbfrVjMB4BOueKzMlSRvWbQFqVjbbn97/VyBzNk3XCEZc8U+CBfsJW0KhTZLh34X+Og79c2hvqshd7bhyk8bhorhNWPo1cRQveLGdTf44vMhOwSPUmRpgiJ+SSKturntmUoCEl+PuoI9KpHj/ZcWhu+RKU8ZQyik1KOJb5x/ZlHo0jtRTPLMu4+U3TN+zBMT1MRahIG3d1VMuVKKSX/42NYQgG+FfWOGJltnPutHrrMf9m91/+CKO6/G4DlkqWxblwBwzhHYG+zDr14Nw0dTqpg1KvcN6QeQvAo/J0KGYiIdLIQ7wf74fKSu7h6+hGDJ5Cok7dy5vG9zGMD17wYZAucO/iW9dSou/KsRMAQmbf9fvBbJRAgBU0K4Ecw5BDtzDcFTErkxWOZSMDUk3BJDHauSA6lARnAHvqdp+YLZ6Z4LN3uvW4FLuIvYFhB/aqMlEV3aGBFntp0MWh6rlx6b/32rJyQAmGUVbWsfqT762WfXhzk4kbva51el4JbMaM2iNc03zvSdviwDkteWdng3ZyxeXGrs+HpAEh78DtXOfPbkvwajUE4ANGXO7kBENTkCIhmEzJZ5uRKI7+ucvwhFQ3H/c41JFA1n/WU8g+Lh1F9HUbHLKC5UjBcXQnZxQXBxodgYzRQX6osJovyVIS4aRDrmrpEoGk5/Yc4EioSiZNP3lScxGdkOIOWz5683MUkDiNHxTHMKRUKj9pHnZQqTWcjgQPWz5m9KY3ILMx0YYpseLZeY9FXiTiAIzfz+FXck8uD6n/ji3f6M7jXNXL4KeTK+8pmWA6cuX7rD+hZft7lcIn+anY/Ote7s+qJfz8yWrQ/cksiz4Wkd6+YnD287nJB6RbVzF6+RyMfmlOrmzjXjn/TduTSsT7GHNtQgn9/3wJNTk7c/3D+iRWbrlodvW8jzNKWlc8OM8W3bLmX0xmhoX7eSURDNmoqGJxbs6x64cYW1peLxB6oYhbT1xdXJ8T27eywdMVc8N29AotCGm6Y/PKviwFdfDdlaEZ7Z+vBcFGYqn1q9Yk3VR/uHrt22dKH+2ZVhFPZ5WzqSg0c/PacD5vIfbBhhFPxow/wVC0OHPt6d5kIWa537RD00UZTVt3VtGN9+7uaVsUK14LGFYeiluemZxuG+3btGCw/VPrsR4wz9LJmzsqP50pfbh2UhqW19+Aloa7i6eeHaaZ/tuXbzjlUYQiueb5HQ3DnPLrX6T3x2ugCUfd/GMRsaHGqdv2Ru/MS2LzmfVTQv3gptprKm1gWbrHdO3e4f5rwU69g8Mw3Njjz4bOPQjd3dt/NPzSsbhjLQ8fLZ85a0W4e3HU3nkdLWFV+zoe1GdVND5/rM+/uGbg7mBWPxw/dD+0uWPH3/0NWP9w5MupqnNvAEAmF0WteaxtGPP7nCk4aqG9ZvlozAKBqa2jYt6vn61f6b1mQo2fBom0TAJJq6cUv4xu49Pelcm7tl4S1GIDVqFmxojx/5alcidxqaNzwkGYGVpjQ2Ll1V8u0DwzdHZQ5Urt7cjKBLZCz6gQUjPfsOXsjWjK/dPyARjKOtqztq7f07jvtmVrU9tsZmBGdjasv0rhWn3u27NexHxaYNMxC4ySjd8rhxYse+US/TtnbcsBHMQ61rO7d/KF0Y1dXPrLIYwT00bdZ222nqpodnMII9GTarOl6YfhvBX0gAqK59dJPFKBZ2/eRMFAmlADq/j1EsnAgB61MoGqZCgCGLB5aBomLKLC5YJkBFBClQVCT+XgYpACoiGDaKisQAg4oGxUZigKl4ICQguHhg2ACDigamzUUFw0ZRMWkWFW6dpOKBNbrnnQgAUDHAvtj9lo17iYNf5ui71yugJgT+5D8dC8H5bjgS8Ph/zsHt9vEXKNhZp+H60t9NPD+vPCKCWzrhDoPffOP2Iw/PqQ8FNbY9AOh/4wAqnlkpgpmv8sapM/RSTdEAgDxeUx/MpOUPkkY4oEmfBAJ6xvYpsFvp4gLDZ4MDGqRPFNQYfqG4SBzQ2C+BgC6Y/Sk2UlBj8osDmu+E72U0ZUATzP4EdobPgoMa+UQoLhpcXAjsXGSQ5BMVGQI7o8hAPjEomPke2CT5RSgqCA5otvBJEgUzCZ8ZAc0WPmWEEcyGIz5ZFLz4/Oe31o3GfMqIgMXDX/3tYNjcFYLPkihQXfvsQAIAMvA7I4wAZb+3A9lOIkoZYQQhefmNf41R1kZvt5/ZISsWdBoBJ3Ho+L4IcjD1wcixUCaRaN+4qDTI9L160URO8gfbBJDoe+/L07UvPdReIgIID3/yd4kQctVO497MRLr3W+dnNzUtbwgY9tHjR4cwSS98cDYh165uMwLEwHc/j2Iy9x9499DIC8/MLBNBYOLqHxyOY5JzMjn0zf3tM5qWNOreze4zh5Anr310OIF1K9tMjUvt/XoG+bT/wLtH7zz64sL7DB2zR779b1MIeXY8Mf7dT+vm1d4/W7fSR/YeiSA/D3y85y4vWNUZ0Si+/M0e5PO7x7cf6enYsroyrEM8fvivr0eR55OJ8b3vcFdty8JKzZEXdh+7iMKY2rXjOkqXrpypMwNvH7BRQO3Le7uPD6x5eVEsRBoy0fOve0sJhVWOjw1+9V7tvMYF7aV6IW/vPXwMBXrso4PX0bB2VZlOfPTeKAp5+vi+7hMVW14oiQoNkLe//WqVQIHPjI5e/ubZrnnts2rMwpY6fvYj6OLxrw5l4h3rpocK2M1vHzSgk5eP7jx4o+sn748aVHg41fvnvSXQTB4fTuz9/6aOttmt0QJz/uiRvdDU8e17bkTnbJwfLSAjX3zHgs4mjny5+9KMrZtiJuU/zlz7qz1TobvJwbETb4ytntky6z7Kb/2H9u6EJqf37OiJ1K/qahD5K7Fn+y3otN2zc+/59CMvtYaN/MOy/63/qjOg2dbQSP/7n81e3tDWHssvQ6cPfxKCpt/56KuBkulrOsvzh9y/rRdanzj51cGL1S89WGXS5JMjO/6lMgzdTw0MnX/r1tKO+hk1kyvR0/OOQEC0Tn5w0Khat6zJmDxX395LCJJ8Ze9nvaNPvdBmitxj6/Sf3ilD4OwfGH1n9+w1rTNqc0tePfPJIQTVax9+NlG9cVFrKHeGu98dQqC9sfvjq4NPPjfNEDkgR/5mdx0C752Bu293t21oa2wLZ6e/58C3EZRvf7rjTsWCVYvi5Fvi0Dt9CNR3T3xy+lr8+c2Vgryx/fo3Kg0E7eSt/v43jmxYVtdeZ7rKnDv6RghB/fKbexKNHasWCAd55f2dEoF+pHvXuYGVP9oiwHzwb0fvQ+AfvXFj54dPPlbR+8ZZFAuv/Mu5ijsoIsqePhRuVlA4IIAoAAAwlgCdASoOAUABPjEWiUOiISESSC34IAMEs7d+PkxgYryAxwAh3j26nOZfg38Pz4OSfGP4347+Ny5D7B/reaT0L/xfue+YX/Y9WP57/8HuF/qb/vf6h5oHwQ/tf/a9Sn9H/137d+8F/x/XB/oPUa/s3+A///tc+ql/cv+J7F/69+nJ+6Xwx/ut+6/tNf+rOh/7N+L3uc8XvwP5Y+hv5F9Q/iP7p+2H7x9H96j70/q/8L+63xS/nP+R4f/Cv+i+5H5CPxv+I/2/+zfs1/f/295TDXf9v6BfrR84/0397/ev++/GV209If6H9u/cB/w/7K/mZzp/mXsD/0L/Jerj/if/X/Y+if6n/8P+c+Av+Yf2P/if4ftm+ln+3JmvkJPfJneIAbd+tGdP7Pyh1Pdl1AULd4TqgbSt/8UhnHk+QlegMbHMA9NI/t7tgjqyc7sNtbD11fUECSTgi4aI3f3eeXZPLMSEk8QOoeqjy1eHWNz6Q7Sw+RxJOCLhojLDRf2O5urqo9RygcnNu7SIZGceT5CV4+v1UnmmwDWiQGeNHBf+NRN9XySiyYLwm1gl+qvkJXmzI2uDhU5+SJ++Raozus8mNthr0UzFObGHqEo28QZ2gi4aI2Zig4kPJknCXhMMZRZDmE2ztVWCctD+4rbsh2LD6TkzM/ci/yxyuEknAwgKvdQ0ImG24/wkdLxwNlUowvfOvkIvVraQEjaO7yJQOvn+qu9GgTC67TArxua52X6FjmPBD1eDTbPmmb5Lgi4aJJwJs8YY7m6NEz//nTve77+7H8NQMdTuxFmFD/VXyEpjUf8LAkwl8ZFmTIh1Oml2FII6Zw0PGGrA/bIxqMHitN76nxIcyhYnS3fjfz6+fy/nzv943nMhVtDMWFRpcDqrg6AqTUrK+cxuWvmo/VVL9wZTcNTH5c2Vt7x30KD9cZ138Dj//JP3/GP9//sxBH6reTeW/wn647gDbhtSTL22t4S3+PBWTp9490WonJq1rzD1j9Qm8qdREjpF477IbDUXm8Om8WxmDntLKx9l8CkqsIqrDlRVqX7V3mg3l9IJp5GtAb8611H3z8BQKfoaHwJUcYyvrtnZTlVFnGI+Kpyav/xEhIi2QP7Fj9vCB2ZSdbxyU8YL/Yn//FcmGla///ETv//+baMpyX1WJSQ5vy0/2YISQZ9ecWRLBsPjE+roy332oMWEm6SpnOmpgEV0TPH2n9RX//2Y/V/bxNv+rq/1RO+bDefM///xKh+82Vr9t5P1utmVDiGhToiVQeTpkN0k3N407URTJA1gpc79cG/v6O3z3mt9G9f+zO1/966xNtT//ZXP7lgph6YHVj5I3vuWWjKv6sExQQKAjCVBawGOSlcUH4IrlsRxrQ3DZpSxrXm3HjjyG/FAB3TmUie/hK1Doppi5A74nBfsDLZ5+8wNmTxb4GABXDByOr4UxRp9ry7nQzbR7ecaylO3VXjPFZhy/CTMMBHPA0arcCjkihJTiymC+Vupb3yL6ybsONjiF4VuzSgiVefTSoXshd7Oga8s95ZOwu9OjjOZFRQGGJingJfpRKsA1G523FyYvJbAi4aEPEdh7dkTtP56Z9VKjQSy/fug4J9ya1IG/6KAAP79GBxSKG4nq6ufxD7HxqjlTPncuM+parXGeAnczglzgTq0VDVhM0un4VMNUumHUYtjilJySBt3pa6Zd95x8gMmViT0XOBW4rqTNxv501XIpT9o1G9631ytWiJ3BqBSBDhD3xjaKBfttuD4MXpyFk2cu/4xrMMJ/B8uuck5e2xljPV/5Sn9I6e6xW7lfxZKSMY2t8PLS6Wo3r/1cSN3WG1xXChPn/gGTtIdQvPIOYfldG+rzNOhsi/IK/Yz9yXqkRoa+oL1IyPZOtiWrgLcl+KY78yoLftraPztx/PyMXba/orEPsX8nOQlpyUwmGQR3GplHWHlX+ZrU0F5qgiZf4P49R8RSCIA9mXqINC+qrts/rsMXexkymsAttr6xE+BGemoHP4eUftKQABD/ILj6ZKfu1KXISWoQ297oR/ntYvkjhvrDqbBHkjlT9PqUuz50tf6H7em3etv/OTDF/AXo4QOov9HG9NYstPTxX8/IjJ62rlAkyOMZXkmcqiEttvBan6/M3wTdC2Gb2VXqwsefl0HYfGI11++e8gsdFbqe5fXi1q+Fn1+Cvx7j0q7lwLsBNLXqwZYmOad1MWSOHtjWoRPY4AwkW0d+YWrAaBegCqb+bEUQC9k+p136xa37fpkdMFOB/ho9Sa6fEJP8INbqJnY0l5HjLbodCEkjSP6DHk/UWG+TfQn+9kS3Cij6nb7b0waRGYitjQ6E+Ssinu07lX3IcnEaAABQiAilEByLdQoY1fD2AKSwtSfV/5+DdqLQrxJoxXz2rnONle0rbYz/Pcmmlt+004vcU0mQr6ytBixWKbCD5BAFl2euhB39q22LUAxRn58MxSVdZLXSwZpuwDrj1PYPI0S8z2BX0oAVomlL/+WtmLorNs4JxWR5nV9X9DR8et5cGqMp1qIrZeJkNaGC7k1rE6WHPxTwXQtR6O8EdTvX4D32YI9A1bNnrkEJ7xdabFQ/LPS5zZbFqvbcvn7bfLPxirRmz2/t93Tf/7tYA8bP5hVz8aMV6qghcOtjREIZysAWDIPzg9ZSaAv+exrZfZWmXn0iKh0+fzOIwGTKjGVnsUE0zpJmqo7mFhPUo5sfP7Kmp2MphNn7+ldPk7gXKV+aamWmf7MsK0g2rfmAADpjJ4UWsEOrXACQYHRR47X0DUtVox5QLCPtXyhYnooA/17T/pB9pMezL5VZVckmAXqnaFZZYI6BFveTrYYf0WkaZxXVX8OO+R/7JEQ/M+lAuQ6UYexqbrz+0wTLR6Lj1yYhpq5CLse1v6UjD/57+/WXGqL6dj/1CtsHwBq8gnD3m90BoC5FO7KWKVxi7jdpBFl0TWHm3VtobUn99+sL8ct5ZXAqvoLX7gheRhY4dg3YlzlxutxngAAXk5TO7tYDr3uNg6g8MoCE6B98FO/VkS3PqC4Ey3AYGXvFv69GHF/4TcEPeevzSnYZ4gxaGdTWyDOsrlMGa3/XarqlQsS358cR2GpmXme5XVtoIpdJC9Moupk42uUTqMw4vG0BDD+pTAPL9BxhEh9HFJ2cnYK+X9++hUQ3atxiMkcQM/hMvEUfVpxMa477NBJxb2hq5tN1f+TCqsz9vDIQN9Jz/z96lQM4XDOmD6xD1ap2TwnJZTiJyxB/+omaHvGYUbS5dnZrUf2Sdm8BFHRJIr5I9M4DqtnLzyoMvJATP4kD+V6NRuA+4eCs8207w7az73V3xMEk9CmnRY5U8oRKS2sdYj7gkaQMx/I1VOwuUDFsXFy+guYMUzFqycGVaLVIaBm/Gak5xk2qHNU4JmMoN4ACT86kwU9gQYw7eE/gCO/7SkiSO277v9/HnIiiC6SztWfn3hh90tsjrVMtqZodt5SuYuD0jIzUGgNbzL1wKxc1Y/LGurv8pvhD/ELMbv1E5LMero/Eg8ZMHOFo3YHNIDLVOevciOOHE53uU61J7BqjOIG/EWEUD5bRcjGcKcfFni3qQuWqvShls716JrqvyQfN4jywxkOZ/plTQXeMf8L7DZvujJxOv8io0rzzoanEQn8lfX7Ig/fPfHBZKXwJ/7846nGLigTHKV+j7Yq1YK5hIgcy6wKrm9l21WnBtpPjGuh+13vy/7UzB0jDSDOvj5ggrHFogbw15B3DAa1i/4LkfVfOeNj5zhzgggoNVmBnljdbdnMdc9XHmsA9K/+OpcjgkMEpAeF3lUS0kqeRvCZHjIUvbD3nZsjjuDifpXacAJ91pW8B9P5r7YpCwhSQJZHY7fzNHDESPXyycNVz4ifLHNG8mizqg4po5ieCjP5Rf5OzdtiUsjXULgAsKP20/V9GjSTY1iwPP085ra3s6RrSj2rM7CQMkMroJWK1TtiWUuFeUmSHLvJ3mwx9BoaY/CnE17XMRR2j39zP35ClWrG/23I2hH/KwJjt6EeYQbeUTCW7mtL8o3xKABJ5qjYaSJgxvhIoGB0J8GhJEctvVUmhgW1G1MOiJuKA3xHQkngwkvh+7ur9p+Udh2BL0tMFHu3qYOzzYhEINPH1Zfas6KLvyYq9++GQ+xDQ+0AyeDtQfTLK/F/ZjwG5HPKOlZPOiHwRHgY6//860d23TXtoVKiM9D0/WiOMzQCWCs6EVbNF1ij113YuLeIZ/sDrGlGnp3AO11nlbrxuxNE/pz1jkCmkmy71iq4p1JMlHvvL/Q4+Ef0ucg8pZvidqpobBy9GydUBWpqldgYpCZXyUzth5KAdKOc20sHCEjgoEG2e2O67ZbLPYrrs3EOTdhXppfqyyKpzeI4tnc1j6y8PCJ4DlY67WR7y6IFVNBcTl78m8AuwtAUDsGRdUUYdYughUC6tUZS5UV5YB3mFK3iIQcSjGnOFRoD1OrXD1Dgv9kkDrK+VEpRYxA/s6K7h9MZukSidDG+R94UebAankeC1NnLYOgxmG2Jm4b9kj5vJiUI1hUoyqZKGt9QOXzzZ0lq9Ru4/mUC/Quc3q9OzhFxrgKzNXEwStSid9gZaMxquJot1o822VmVRiPznznc27diUqQcO9bfGhf99nIWUwMzSgfpar8I7Zmg4Tkf4zXbq5U2tYtQifw6XJiD4IYFefaGP1kAKx7ZxHtOhSBgwrEN7K+PVySg0OgUD9USVgysIm3umEYBurCHJHnxuo3TQ2Kx8VpaWhTA9rO5goC2Xb2T4uRQqCBsVeaehGBDdrvr3fQ74AJUHSVEGNwCqHnnMF5rfVW8mhXMZDiau6lRmMsGhddsi/42ll7vSuaVrLTVRQOVbObeY6phK5buCrUhlOxerbkYP1VWozjl7uM6Vc2lVXQKc47TtyC618b8N2slAcMtpca4lKj6Vmd05SKdSOwf9zgDuYqS1SCAviiJn3s+US7cVnNEAzejc6jf0eYzBmGYKKWFCH/yi1XnCp4UjYi3vLHqpTNLPLA0PkrI4r8Qn3HrSfkdAc593AOBebcoLuLv3F5owcKr0k/RUuX38vsZ2azw5MukRuW0yWwzRC7RxOnD8t5EJegkTAADDkQMYd6fHWdyNh585cvljRBNYQ49TGFUelkJUCBCb/6L5o4gZvJwlSqRIokTsPJ5KePvZaF5/kyExfJPUA9g8FS7xxqR3yoM7tV72Xg0sy0F7oa9bKraAFbfnkoTYCbOoaWL6kjOQvFrbKQQCOeTdEY7Zp6wP5qZeFIVeq2ijAczq4Gk2177DsWDv3gQGmwR+KsOB1VhIOJiv1DFkXEmx7PRV1nR41se6dca3GKqnFp0yCqouSvWFsAfQN8kPiCwin2Vp2wIkBBZPx7r3kpyU4e4qCpP/7qx4czA50AAZvojnRMiE+3cRIuNqualMMjManPBX+hN+v90JZtfTyxwuRoaae0SFiPtulG+XI5bPWlQOJ1Z++DXU+qf0p89JjeyqptHzOwbDn3ETRR+ibyK/SQguydsKHUEnrY41q9VlSWvuJDxbnE+XwgW3SUH2stXV/7UOToU3dGFTDajBPxB7BuBEBda5SzPVT8s4XDvFpZRLm5E2jUz4qPc2oA4S5BtQfQTlx4W6KmgRm6rLB9tvwd3zNAvaPImYlDX5XFiEFjMbwo1KT164QJGmDUMTroLf5TWChqFAuKm3KMUEdDwyJY2q8ZPNXEfUJUww8a/xo9dUNPFK1Enlk5nEjgRHLLtroGFelUWDx6COl28zArLEvfeyI8wdKE68E330Zm5s/miAAAC2h4xxEHONgLZjGXeYtTXGXlI3QfAnwXf/NNNnrAIL2bXCJYdc2r3+AFFUnSjcw3nfCwkwGAFxURx21GiqkbfjRaj1OUb/B7Jm/y759iwLgC4h/KZZrL+jYStFynxbzKFONjbc1CwJOZanW9OFZovPjHuhyCuc/M6yK3b4+/FbqEtQ6UEpf9j/4n29D/pWrNXWoGXbmvW9pO2jOidSc0IMM7Ox8iZaOCDxW1QIPcq5hoPU27VN47VRNKqQrdapOr8047TAX/hVG56GGgUZDp3D9dJfWU/qvCqGBcM3dkwIjeiLeCataVfMQPrBXnT/j0FzQO+JGG+2vZcwu2U9mfmm/ww1CFLAWeEWkAppNGRU4UOpERFfGxJm0IAzi7U4xANNkJgCyF6ZfSHjUS9yJdXtohwxwfAxw1yCu/g7xParmOCa+fEOejYKsF02Fp9SgLawqtNlyJcVpQ8sCVISDftvymho8HazAgDhL3v31T4AuOcOMHQKiSLTrHM3+CPq8VWUz5yLpvVc5Haqhc04iCQqB4Lm4XF0sY5tNfjNNSUd7Y3Iwr2EOsSsVT5178Z3aLQogQOpdbUM6jr8e6vW6G2SGnXoc9uC0vEOL4pKgNciDmCRnDrOPfJEocHb3ASFLDZnKIvz5IpXY0g3O2brhTEKwnxmDxShsuc/kvXj9DYzMnZVFeB1ZLLHHS6bEuwPbXosHYrb8X7J7AxFJ2qrHlvlSyVyps4kPr7IHi3vD1Q8TIXFAmtHsBU9vwgeewuFCkVA3GqfjgYsnaocdReVtQFyot+sbIQKs2d6uunVT96rFNKrpNStMVlWqurZyNb68qHKwB4Cz//WunsRbMkc1vGNzizveUM7QMwlaYSv8DfpzO8tMSxpZ25maX42J9QDNhJp00Tpgkn7Bkoli77OEc4Hej/3E8q5rQlnYO10UQU/IqGTcaQXXiavXM4/NzBVPdC0HbQGU+Aap1sNUeq4nAwaf798jFnI+AqareuHW5zt37e90Z0V4yFmLC+4nGqfDAZd/BJzbqSEiR0Q/vxGHFzVVmtRTUNlY/hoMI1mP5KfXHEslOwUB5ge6blnHaUYsnQSXskGop2SR/21RkUDWm51gqYbc6aes7S/buD6jK+8FHipXbfan7IohRPJ9RoF1e3sqfTokebV/6MUN2lq/MXfMouokAoq/UVcBMfuQdXFHb5BSoaV4MamKpaIbC1a56BVqTNQCAKTkepo+M7bYq5izVEOBxFXyA3Bf9Ppb+rZLsaFwDf3zP5TW3spqd3FHmBWRvNInf+cZYL9FPHbbse8GBp69PSEr7cHqPxW9+TcNrRdSz59/J6xmNLO3N3K7KaSr0QZ8D42HQ8QX9TLYz/ENtUQ17QDOiwskpsnkkv/+3tr1Dz9Lvy0wTHPr2NPlWbF1B+s1WW7py1mEUq/tPo0OAoatinLXMRmOX3yklsnCdYOgXiDfLfsCrIkTus7nk12KnTnoCDLfHxLkRsWXtQSgkU29vKXMim/S/GKC3xQjab3qdheW6Sii29XuRv7Dkwk1SmWaIuqQ90fOYb1RRIBJ99j5YcWU9TqHBwfGRd0SpYpzSi2C/6wIQ9MPLqIHQbFGq9L/eoAW0oSoH8TkiAta3V8bybv92c5m8uIl1ElbnrZ+bIAg/3vSHgs+JvwWhIl9YtW2BxmHbqvbv2zPCmQQRVwkPmQ+JyIRKc6HKPzH9m3RjQe4j7dDpqmHVHIdwlNEB+D86XDY/GYbw0CoId5NC0JTQxhEeRQpWxmVSgGX73scHDYAD1/yv3wWbbHl4abmUI/JcnXMdJU38m/Hvj55ItKxt8FibEGKPPaN0oqXBCWlfcTJqCv0wzsWkOglH5m+FYfYjAwk0SrrAsIxCW7+LkizCthji+D+LC5P6y/M7Pu5TCcZl96A1MEf7qsmKop/mLRoj5SPkIRPug8HdAbYy1eKxK9bgaIabfm4Uk8tnkxczSeN6zT/NxoXTW5Tqcfe4aXNvnETGpe8VfPkkO5/CGWeoL0WiUlZTagLR1E4w6MJPSgqYjrPg/+rITaO9CCxu5mLRfi5OEoAVQWgvsEK/2K6Rf6aAkh8ZKdH14WEoCPfl02r4DACE9c4qiifZNzKezoNK4NrAKveaLAgsJ/mLGAXzRNXb5QfZ51ZgT64tlzvz/ztfTjK/PqHGFISiCwl6RvH+dr7e024+/bhUbyBxu7RNEnvv/Yq2v/RP3BmE0X+91oJNOKcUoIaQ112uJiWAblvnd5ZCHPPu5ZLlWWBzz4vdiPPUrZjM7yPSA3b96te+odkeKAdYOzjMLkib2XzbzUAKV1qFSWKSv5rQVpvIAf81KkgjDwmLtkffVkDTLEcbQJkoiI6ckDob0LvjMzR90uwRDd9jaC+/hp2Ahj2W6S5surHGvkih+gw4TsUJ4oib1hlEncw4kk1C7vHZaXGu4svxmXpyPv9wcDL9NqHlZI3XjUO72+QARdLpoBr0mzRMQiyOQk51oJFkaJKf+vbyvFGMR0Qa8Bwdamu66M5PGE6DMTrmOwI0EC1BrL6EJyqrGlKLuyUoN0P6pFgNOpSygE6fDzais1UU9wfsITq+crFdSyPz0sf7OaEIGO1xyAOHvsojAjuZLPXTP1fR5iUUWoj5TjUiWmVIMAqtyHlGjHwgGGEvSXTFMglyoO5JllXGYm/3UHrzVZ90FE758aMBz8PClhy46X8kvxatOIpbS9jjNwoZeV5R/LWBRJoaucW4sQUdDWNPa/jrjAD010SxiCMUrdnpilrumbJvlEm9TueOXNAbIdkBz890YoaA4Vsclt1emXe2rQ09/kDUnXuPOAGMu930iMxIhAvz73Kkux22Oys9ZanCCIY2/P3JqdaPubfYZWfKGs8fePtqkZeAx/whC7+b/rU9wWKQQfJ5K0yPU8yuY6EADeGgRtQ/G1ujTkut7YLivseWLhsRygO40dqBBU2t609mJ7mjIgZ0uqkTor6GDlPf84BV1YUwFW+GO/jwdIwAZMvXyBuZjxqDUwPdA7h7sFpaC9JnxSXePTsWQtnqO3Q+Q9d5u3aKII9/PnMRSG4NXLCPMKXyYzTF20SD/8lhomXpFbUwQ56MJMhJpSoeQghwjIuIO5QT7DXHHdWKE6Yq+Z2D+zLv5+NT7eSFIPN5YwnJMB1kyh6TXsFAxwFmpPB0xqUCzTfQntqvCcVbwABlI/+W0mwuLzzcTjueRUWAAqsMYqLxCodSOa6WEko3lPqlM88ORSaEaP4Sx+jbFfT5dymhDNn8mJDXFXNYtLB9uZa6XVCpkaFF/e/ws4HOFe7ZrcjySVvbByyi5XfFkwAS1bVWDpOME62dgagYpf/eTJ0ehbob91+9Ue3VEJI0uNBFIUpRWJgO9xjQmqyJvTHAQB5i5ZFkKD4XzmuPmD68AOSk8GLtsTUzGg99t8hOjarE/vVC0cLOGch+CV8VNWJUB5lm556umo51qT2pUgDpc9UEwQ1cNreP4OnJv8JdBKdFDDFuRPgSE1NxjWBdGESrq+SlBkLI0e8Vc6JOMOeORNTF24e25nNfPOCSKGOWUNKldMEWk6engM0MAANEefIlNvC7y+yDyeszXjhwqUiP7R4KJiRoDwqIBDgWP5q9bFuubxtv+v5qYFkPY+d9u4qaVEYoUzVoHFl4sE00FMWujgtGMDwBtwhumJtNwTWep0QvlkuHQ70GnLhxA15mUlGBqiAPYo7pET6TJ3JQ1rEBx5muac8yzA4ArBNwS4ppcNIWWhfI78pYQOZxkFdDUuub7n7OWqdKup9JzF9sWKxGTfTs4X5yqVqbejxjgglFQ0HYfWPvN4KHkCpUPikQWxyCoq72Ug3cd8WjI/GmpbUIg5IIMvXP/oJUheI1dvfjm0h2PJn0e7EBe8kHky8PK4QaH43swBvHm/WPGPn1KVDAGjx+t0b6Zg19/AhJmbLE40svydpc0lsHwtSDfDFyeaIn+QdWx4DB2W22hMpb8+hLrX6nA6GTHshkUL7ai+HgLH68vyfbQTI8tgRu5SHKktXPrYGL/lfRUK+pFOM0cA/SW+GwrKWZExiGPcO0ZA4Kpk34W6Bbrsm8qjperB+NS5mlM1Jp5bf9zX51htskX3CwbIWxdw+bhB1U0jBfzXdNrM3gXAuw3AEo/Wp10X4QRhFU5o3d24BBpPtfuVEttr6I/UsgSXil4KtEY3DIcsebHRQ6+GKtakbQwR35WDZoiwKN2CNVRBEymYXRpXfqIE6QVFxQS+Ng3C91pBij/7SjfG7x+ngO6nVtAvNZcVbSyfe33g8v3Ixm9+ZOsdbfdlFVfvvoKEyQaq81t5thSiRucQJJb+PoSH1koo2btXkQNuvVBHOQGsc0mFWrG3g8z9suEhIokZZaHH1Mo1eMLmwQrTXn6wqLqXIHhChTwNZWdpZLSPOKG+kMrV4zSTN2NwoDKUGrWq3TjykD8CjtwMRptQVIncX4IOS/9EEwHHTUWZgcI2fB57Zf7MKkMQ+wMq1qMz7XvYxnc4CRXPLtVB/us3ZOxGfVSOQRy4R6czpYgT0IrMZHFZesECRLLGkzBNnWTl/abxEtD5WxRIDvjYf1NUjNMYMhYLo3pHzIGrXtORfOVC8HL25oo4hd89Nc2ZebsSajVofVnIognoYaCLcAulRXbTi5Y6A9ynj+j/+zeJHrSBik/UNfrycLpRLw45+fLv83WROpH9XZL8bzZs6pUXhiykB9V0gZC6YoRC6NR2POEmETbbk6ujhn9LUCRlZTTbZHo8WKvPxRzIGHOMCS2h6M99/a+oKzYyzc3MB1URTc+1nGuzZcCEhGOEqDotR1qyfb8BFfQKvhfehJ+W7U9RRyZTGPGYLTbL4GTbsUi8pvw+7cUURZj4FiEHXtPLtzGtm28YMS3gEumRXWvfnfspn6bIF4r+wNVjnGS4ZfIRqOrNPwjaEOz8/8E6RDUByDTCkW0e6frNYN7jyxi65BFt/9vLJj1fVFbOFIcMmaXP9fd58CBABV/EM5w1Mpm0YWZVrh4ktTrFIQJOFhduIK3oLy1/yAeBekMNokbh0kgRSIeOGVE3TsiA+7aYntgK8tqtTKmrXwKVXSck9s7mI9xOHBW0YrcsmTyEWe8c4scOJw8QD1R4SCrLD0k5m0PqvDF9JO3ytblyhKQrb7A4evv2XfgL0WOTpmbHhcZFvbgdlxprDjNN0QPAlKtYqVz6djwAUcAjTZWU4RLzGlz4MzW7oxGLitEmY70V734k4DqIViBObYHid6N2uENb5QUYHoNe0Pshn3nrqapVslu3ebrw0NZMG9c0tvV83a+lPub50WAJuXDFLeWUEVH8wNrIbxmHMw3MOTopD1OGr239/8vJIepOh37fD76ctvxvL2/o3U/nck0Po7Nol0DXlH5A3DFTgdLomZy/ir9t15A2Ij8OkAsx4eckZCclorwpz7jriCvdDbcEN8tBWpslmkpSFIzVCvRzlV8hMeROvTq+CbfX9NCLBRklRQzznqMEkkramOQCFCffXhZvrV3VwAoMDUsOWZ7JOgHEUDgUwpEQn+mEGgPyuHELat9hLa7c8ByXfLUlelT0nNOKKCGCYEXy0a4sQf5tHjo3BWbbhNsCTgW7IS15Tfhgpsv6v00aIps8qR3cQVKa05sZPBZwUab2IhPPUnUXQlr3rTzFt7HEA08RhN4+fnNT+mbbDiIc+B44wPlPu2CL6fJqTzudk+mUSE7WMTR6/uaCmNBfHXl6Eqzsz9+g+HkyaxP69WPTYPRJFnOv13eLOVoSVPwbd89LNM205/UXRUhtbPH4rkaMyybNJNhkngK1eg97+J8kkCW3ILwDxMISM7iNgzgxg+XaXYpReQUHf6BLaZuLHkjmvPgYT9yJuzC/FoHtktGECJWIurHbLdkzvT82xMIlM0FmC3R/JU+PLSoSgwEXioeyB36eK13mrfgNgch+xjlvh74y9TwfbwRfugYTwDop83jkyc6Ri+pGF4UXItawQUzxwB4v/EFOWN5gaM/8E/lHzLeG4g5XQ3afkc6vB5N2HWHjT3Duq8+i2Doo3FlfxO7a9UjEq1wEeJdbXGagCEZAKdSdI02mR0IrJXMEkgchNOpqzezTstl5EwkTe9vrpQXsiNKV2Lx9ZbboV9p9pjJ0LdSF8b2T64/5WSW73W5iH/gmUUF12oGjDsnMwaoDaH+YZinOAfvI7mYdfQRA5/dxGi1ayXQwULfco3T9dihfA8kDCKDHfDrG7moA8N0SdhVuVjetU0CbjoOfoKTcgIF/IfZqE9Od2sp/RKF/n1pkaOiDYFjZlNGnA2pPBq9tX75SiGW9lBBMSHuYCIAuFgLEyxGytagN0JwDRKYN2XZz43E1AlEx7KcWZ0EI519qHGeN/CeTZdkwcPNhTJu0nRJORdeoGRT7XGJbmgKZEt2dgBuktuzbnreqd1x48+z/gouB/xG9V7OCZz+MS9g6KQwo0E3GMq6LgFks0kUvNg3IEp3yCs6Nl+d+K0J7CvOKo3hse+yRNVnJYqB6o6hEN874wOINoFmiX5z/SUSDUKc0BRKfW+LBgOt+d/baOgJaLnqBSmlFdid19WWhyH/cdbVYS7Vef7piXYUZ8RIWbLYADWZEOrj3Y+gJlbJYf0vIDiXxl+ZIVxHO5YNgkV7X0qIP1zd4mpZjAu6uoFja5KgFZK1bPggOr78X5BhZ6402ax7sDG0R0LuwH1ZWRE1zK+RdiNZbD/xNaq/+9sAjp/ta+mv83+kvWiXR49LbSLsB8XdHFaZpvNc/xg5I0doYc17dh5cHVdt5l+zmTjH9jYtng8tgOBImcvoeO5u//ix4/BboA/T8aZIzPKiZsbnFKnTxlEE3dmdjD9jFlI3mjE6jzI3wQtgsX0nJrYsFm519Yg7FXawr/Y4NzmKyWgjqheL6WGeEarGHy8/2f91Zv0MYNOLUlIJfWImRQ5pX2cuvUUO6RFRN1CFL/TyQPFpStpNSBXknrVgqLvGqNa6nQCuG+y3HMWDOcuZ7QiIU3HRFEW+bwhUU3CXyePwSqc1xfB8pUEX0q4QwpRQ7A1nIObkPqP3i77n2yG0MOPgw8+QTkUpXzBcziueysMLz9VouykMQvNdFCqU614VoXR54fwNjzhwKK6C2I+XmPulc7x481FPENCZOo66DQlwBDS3OzyZKC2KXSeH3a04fQcGtcTgHO9nXawF7JQuF7OStN7NXVPtpSLLcDVAyJzvncjQihkUkWR8mr1qkBsTriGRPeGBdW9877Fw9TK4jRVsOGXDOcDZZZvToq5Ta4KU/veVnwecHIokoB/ABz2AgPTmtXM1L1BnfQIIIAAC3/bZLIa8NGQs2zviugwPFvzBGM/2cf3WHgOrAyjMA9nnx6Sdoo5vRw5dkh2qQQYQcKKS+j75IlWvctOiaG92J+4dNU0zDQIFYiuEdQFZvVaPvMSHeJzIQFh+AO+eaT2ncoUx7nj+6hJMl04P4TBqUAsibY855zREhXtDBRa5qrYSnIpAwkC4LrfnF/w6dvWd3BFdZStv4aTr3SwPauzKMEWBTU8g7hpU0IPq8+V1kfGdleCZ2fQpLFz7+cDNSjN6Jaihh0YL/BMSztBfeGD1pzI8gCJ+JwWjyHoS66oRzpTNhdai9U2zex/LXc5CLOAwRFFXSbR475nMizv4y1rjX2ZLVxl47DXvEPGENFQpD112/jTflUDby5I4nOa6IKkOck9I6JGWbcD4LnKlIhtuHRrSTaeMFNnKCyTdlehMIAAAE+MLMpLrgm9oIJrkBYWB+Dsvo7aAAZVBT7pBdC8rCJHxuyWFtKG9NBpJHdcSgVNKk+hDGYJL/Bqg/ayAzCTwj80OqHi0vpS10hUzvV3XNimrRHU77leJ/0nIVAGwYAH/b6M0dV/yP3T+vLTfjWXOl4T7i1IacLJPm5wSkCc4YAFvcyVvGBPy+c87bvLrt8gLq2EwddFow9elQMDyFVwe5OPmaj7kNLZxUBVCzxbc6pRU4odQeAzglVG98QrTa3r0fka3cB+tztfOVbENAkooysNGuUEf0ZLyrvuOaiaAAAAAAAA=";
@@ -1242,9 +2069,9 @@ dialog .botao {
       this.nasceu = this.nivel.solucao.map(() => -9);
       this.luz = this.nivel.solucao.map(() => 0);
       this.pulso = null;
-      const r = sorteio(41 + this.n);
-      this.carros = Array.from({ length: this.n + 1 }, () => ({ via: 1 + Math.floor(r() * (this.n - 1)), deitado: r() > 0.5, fase: r(), vel: 0.035 + r() * 0.05, volta: r() > 0.5 }));
-      this.predio = this.nivel.solucao.map(() => PREDIOS[Math.floor(r() * PREDIOS.length)]);
+      const r2 = sorteio(41 + this.n);
+      this.carros = Array.from({ length: this.n + 1 }, () => ({ via: 1 + Math.floor(r2() * (this.n - 1)), deitado: r2() > 0.5, fase: r2(), vel: 0.035 + r2() * 0.05, volta: r2() > 0.5 }));
+      this.predio = this.nivel.solucao.map(() => PREDIOS[Math.floor(r2() * PREDIOS.length)]);
     }
     medir(larg, alt) {
       const n = this.n, c = Math.min((larg - 12) / n, (alt - 12) / (n + 0.34), 96);
@@ -1257,14 +2084,14 @@ dialog .botao {
       return { x: this.x0 + j % this.n * this.c, y: this.y0 + Math.floor(j / this.n) * this.c, w: this.c, h: this.c };
     }
     meio(j) {
-      const r = this.casa(j);
-      return [r.x + r.w / 2, r.y + r.h / 2];
+      const r2 = this.casa(j);
+      return [r2.x + r2.w / 2, r2.y + r2.h / 2];
     }
     por(e) {
       super.por(e);
       e.v.forEach((x, j) => {
         var _a2;
-        if (x !== (((_a2 = this.antes) == null ? void 0 : _a2.v[j]) ?? VAZIO2)) this.nasceu[j] = this.t;
+        if (x !== (((_a2 = this.antes) == null ? void 0 : _a2.v[j]) ?? VAZIO4)) this.nasceu[j] = this.t;
       });
       if (this.pulso && !(e.v[this.pulso.j] > 0 || this.nivel.pistas[this.pulso.j] !== void 0)) this.pulso = null;
     }
@@ -1338,13 +2165,13 @@ dialog .botao {
         g.globalAlpha = 1;
       }
     }
-    losango(x, y, r) {
+    losango(x, y, r2) {
       const g = this.g;
       g.beginPath();
-      g.moveTo(x, y - r);
-      g.lineTo(x + r, y);
-      g.lineTo(x, y + r);
-      g.lineTo(x - r, y);
+      g.moveTo(x, y - r2);
+      g.lineTo(x + r2, y);
+      g.lineTo(x, y + r2);
+      g.lineTo(x - r2, y);
       g.closePath();
     }
     ondas() {
@@ -1387,10 +2214,10 @@ dialog .botao {
           g.globalAlpha = 1;
         }
         this.texto(pista, x + c * 0.74, y + c * 0.44, c * 0.46, est === "erro" ? "#ff8a7a" : est === "ok" ? "#ffe3a6" : "#fff", "#1a173c", c * 0.09, 800);
-        const total = Math.max(pista, q), r2 = c * 0.043, passo = Math.min(c * 0.125, c * 0.44 / Math.max(1, total));
+        const total = Math.max(pista, q), r3 = c * 0.043, passo = Math.min(c * 0.125, c * 0.44 / Math.max(1, total));
         for (let i = 0; i < total; i++) {
           g.beginPath();
-          g.arc(x + c * 0.74 + (i - (total - 1) / 2) * passo, y + c * 0.78, r2, 0, 7);
+          g.arc(x + c * 0.74 + (i - (total - 1) / 2) * passo, y + c * 0.78, r3, 0, 7);
           g.fillStyle = i < q ? i >= pista ? "#ff4d3d" : "#ff8f7e" : "rgba(200,190,255,.3)";
           g.fill();
         }
@@ -1425,15 +2252,15 @@ dialog .botao {
       g.arc(x + c * 0.44, y + c * 0.93 - alto * 0.955 - queda, c * (0.07 + bri * 0.03), 0, 7);
       g.fill();
       g.globalAlpha = 1;
-      const r = Math.max(9.5, c * 0.165);
+      const r2 = Math.max(9.5, c * 0.165);
       g.beginPath();
-      g.arc(x + c * 0.8, y + c * 0.78, r, 0, 7);
+      g.arc(x + c * 0.8, y + c * 0.78, r2, 0, 7);
       g.fillStyle = ruim ? "#ff4d3d" : "#ff7466";
       g.fill();
       g.strokeStyle = "#1a173c";
       g.lineWidth = 2;
       g.stroke();
-      this.texto(v, x + c * 0.8, y + c * 0.785, r * 1.3, "#1a173c", null, 0, 800);
+      this.texto(v, x + c * 0.8, y + c * 0.785, r2 * 1.3, "#1a173c", null, 0, 800);
     }
     marcas() {
       var _a2;
@@ -1473,9 +2300,9 @@ dialog .botao {
       const vez = Math.floor(k / 0.34);
       if (vez === this.vez) return;
       this.vez = vez;
-      const r = sorteio(vez * 97 + 5), x = this.w * (0.12 + r() * 0.76), y = this.h * (0.1 + r() * 0.6), cor = ["#ff7466", "#ffd48a", "#b8a9ff", "#fff"][vez % 4];
+      const r2 = sorteio(vez * 97 + 5), x = this.w * (0.12 + r2() * 0.76), y = this.h * (0.1 + r2() * 0.6), cor = ["#ff7466", "#ffd48a", "#b8a9ff", "#fff"][vez % 4];
       this.soltar(Array.from({ length: 22 }, (_, i) => {
-        const a = i * 0.2856, q = this.c * (1.1 + r() * 0.9);
+        const a = i * 0.2856, q = this.c * (1.1 + r2() * 0.9);
         return { x, y, vx: Math.cos(a) * q, vy: Math.sin(a) * q, g: this.c * 1.1, r: this.c * 0.045, vida: 1.1, cor };
       }));
     }
@@ -1489,8 +2316,10 @@ dialog .botao {
     id: "cobertura",
     NIVEIS,
     DIARIOS,
+    AULAS,
     regras: regras_exports,
     Visual,
+    cena,
     pronto: Promise.all([pronto, fontes]),
     anota: false,
     soPositivas: true,
