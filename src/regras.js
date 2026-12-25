@@ -6,6 +6,9 @@ export const distancia = (n, a, b) => Math.abs(Math.floor(a / n) - Math.floor(b 
 export const alcance = (n, v, j) => (v[j] > 0 ? v.map((_, k) => k).filter((k) => distancia(n, j, k) <= v[j]) : []);
 export const chegam = (n, v, j) => v.map((_, k) => k).filter((k) => v[k] > 0 && distancia(n, j, k) <= v[k]);
 
+// Número que um prédio mostraria nesta casa.
+export const valorDaPista = (n, solucao, j) => chegam(n, solucao, j).length;
+
 export function linhaColuna(n, j) {
   const r = Math.floor(j / n), c = j % n, s = [];
   for (let k = 0; k < n; k++) {

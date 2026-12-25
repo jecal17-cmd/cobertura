@@ -14,7 +14,7 @@ Protótipo jogável de um quebra-cabeça de lógica da Bentevi Apps. Regra fixa,
 2. Cada antena tem potência 1, 2 ou 3: é o alcance em passos, sem andar na diagonal.
 3. O número no prédio diz quantas antenas chegam até ele. Prédio nunca tem antena.
 
-O protótipo tem 24 níveis em 3 capítulos (4×4 a 6×6) e 60 desafios do dia. Nenhum nível exige chute. A dica mostra onde olhar, explica por que cada opção cai e só então preenche. Há também desfazer, som e salvamento automático no aparelho.
+O protótipo tem 3000 enigmas, mil em cada uma das 3 dificuldades (4×4 a 6×6), e 60 desafios do dia. Os 8 primeiros de cada dificuldade formam a trilha que ensina; depois dela, a pessoa escolhe subir ou ficar. Nenhum enigma exige chute. A dica mostra onde olhar, explica por que cada opção cai e só então preenche. Há também desfazer, som e salvamento automático no aparelho.
 
 Na primeira partida, o jogo ensina jogando: 4 aulas básicas e 1 mais adiante (cruzar dois prédios). Dá para pular, e o botão **Como jogar** reabre qualquer aula.
 
@@ -48,7 +48,9 @@ src/
   tema.css             cores e fontes
   regras.js            as regras do jogo, sem nada de tela
   visual.js            desenho e animação do tabuleiro (canvas)
-  niveis.js            níveis gerados; não edite à mão
+  niveis.js            trilha e desafios do dia, gerados; não edite à mão
+  enigmas.js           os outros enigmas de cada dificuldade, gerados; não edite à mão
+  acervo.js            endereço de cada enigma e leitura do formato compacto
   base.js              telas, partida, desfazer, salvamento
   tutorial.js          conduz as aulas
   logica.js            por que cada opção não serve: a dica e a prova de que não há chute
@@ -61,6 +63,7 @@ tools/
   gerar_niveis.py      gera e gradua os níveis
   plano.mjs            medida de cada nível: casas prontas, raciocínio permitido, folga
   ajustar.mjs          escolhe as pistas que seguem o plano sem exigir chute
+  gerar_enigmas.mjs    completa cada dificuldade até mil enigmas
   recortar.py          recorta a folha de sprites
   icones_android.py    ícone do app
   testar_apk.mjs       instala o APK por cima do anterior, faz o tutorial e joga uma partida

@@ -7,9 +7,9 @@
 //   largura, aperto, folga    em até `aperto` momentos pode haver menos de `largura` casas decidíveis; para isso
 //                             entram até `folga` pistas a mais
 //   pistas, alta              acima disso, há pistas demais ou pistas altas demais
-import { chegam } from "../src/regras.js";
+import { valorDaPista } from "../src/regras.js";
 
-export const pistaDe = ({ n, solucao }, j) => (solucao[j] > 0 ? undefined : chegam(n, solucao, j).length);
+export const pistaDe = ({ n, solucao }, j) => (solucao[j] > 0 ? undefined : valorDaPista(n, solucao, j));
 export const simpatia = (p) => (p === 0 ? 9 : p === 1 ? 5 : -p);   // prédio 0 é o mais fácil de ler
 export const podeDar = (nivel, j) => nivel.solucao[j] > 0;
 
@@ -22,3 +22,11 @@ export const planoNivel = (i) => ({
   largura: 2, aperto: [0, 0, 0, 1, 1, 1, 2, 2][i % 8], folga: 2,
 });
 export const planoDiario = ({ n }) => ({ ...base(n), dadas: n === 6 ? 1 : 0, teto: 4, treina: 4, comPista: 0.7, largura: 2, aperto: 2, folga: 2 });
+
+// Para tools/gerar_enigmas.mjs: nota máxima de um enigma (0 é o plano à risca) e como sortear uma solução.
+export const LIMITE = 0;
+export const novaSolucao = (n, { sorte, embaralha }) => {
+  const v = Array(n * n).fill(0);
+  embaralha([...Array(n).keys()]).forEach((coluna, linha) => { v[linha * n + coluna] = 1 + Math.floor(sorte() * 3); });
+  return v;
+};

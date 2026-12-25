@@ -2,6 +2,7 @@
 import { AULAS } from "./aulas.js";
 import { iniciar } from "./base.js";
 import { cena } from "./cena.js";
+import { ENIGMAS } from "./enigmas.js";
 import * as logica from "./logica.js";
 import { NIVEIS, DIARIOS } from "./niveis.js";
 import * as regras from "./regras.js";
@@ -12,7 +13,7 @@ const plural = (q, um, varios) => (q === 1 ? um : varios.replace("#", q));
 
 iniciar({
   id: "cobertura",
-  NIVEIS, DIARIOS, AULAS, regras, logica, Visual, cena,
+  NIVEIS, ENIGMAS, DIARIOS, AULAS, regras, logica, Visual, cena,
   pronto: Promise.all([pronto, fontes]),
   anota: false,
   soPositivas: true,
