@@ -18,6 +18,8 @@ O protótipo tem 3000 enigmas, mil em cada uma das 3 dificuldades (4×4 a 6×6),
 
 Na primeira partida, o jogo ensina jogando: 4 aulas básicas e 1 mais adiante (cruzar dois prédios). Dá para pular, e o botão **Como jogar** reabre qualquer aula.
 
+O jogo abre com a vinheta da Bentevi Apps, a mesma dos outros apps da casa: inteira na primeira abertura do dia, curta nas outras; um toque pula. A música é própria (piano elétrico, baixo e sino) e traz o som do lugar: noite na cidade, com grilos e um carro que passa. Os volumes ficam em **Ajustes**, e **Mais jogos** mostra os outros jogos da casa.
+
 ## Jogar agora
 
 **No Android:** baixe [cobertura.apk](https://github.com/jecal17-cmd/cobertura/raw/apk/cobertura.apk) pelo celular e abra. Detalhes em [docs/android.md](docs/android.md).
@@ -57,13 +59,18 @@ src/
   deducao.js           parte comum da lógica
   tabuleiro.js         casas, teclas e escolha da dica, usados pela partida e pelo tutorial
   abertura.js          liga a cena ao cenário da tela inicial
-  quadro.js som.js estilo.css
+  vinheta.js           abertura Bentevi Apps (vinheta-motor.js é o motor de todos os apps da casa)
+  jogos.js             painel "Mais jogos"
+  som.js               toques, música com som ambiente e volumes
+  marca.css            cores e letra da marca Bentevi
+  quadro.js estilo.css
 tools/
   montar.mjs           junta tudo em dist/index.html (ou em www/, para o app)
   gerar_niveis.py      gera e gradua os níveis
   plano.mjs            medida de cada nível: casas prontas, raciocínio permitido, folga
   ajustar.mjs          escolhe as pistas que seguem o plano sem exigir chute
   gerar_enigmas.mjs    completa cada dificuldade até mil enigmas
+  trilha.py            compõe a música e o som ambiente
   recortar.py          recorta a folha de sprites
   icones_android.py    ícone do app
   testar_apk.mjs       instala o APK por cima do anterior, faz o tutorial e joga uma partida
