@@ -1,0 +1,22 @@
+É noite na cidade e cada prédio diz quantas antenas chegam até ele. Onde está cada antena, e até onde ela alcança?
+
+Cobertura é um quebra-cabeça de dedução em que você descobre duas coisas ao mesmo tempo: a posição e a potência. Para quem gosta de sudoku, de campo minado e de pensar com calma.
+
+COMO FUNCIONA
+• Há exatamente uma antena em cada linha e em cada coluna.
+• Cada antena tem potência 1, 2 ou 3: é o alcance em passos, sem andar na diagonal.
+• O número no prédio diz quantas antenas chegam até ele.
+• Toque numa antena e veja até onde vai o sinal.
+
+SEM CHUTE
+Todo tabuleiro tem uma única solução, e sempre há uma casa que dá para decidir pelo que está à vista. Se travar, a Dica mostra qual é e explica o porquê, em vez de só dar a resposta.
+
+O QUE TEM NO JOGO
+• 3.000 enigmas em três dificuldades: Bairro, Centro e Metrópole.
+• Um desafio novo todo dia.
+• Aulas curtas dentro do jogo: você aprende jogando.
+• Desfazer e apagar à vontade, sem cronômetro e sem vidas.
+• Funciona sem internet e não pede cadastro.
+• Música e ambiente próprios, com volumes separados.
+
+Um jogo brasileiro da Bentevi Apps.

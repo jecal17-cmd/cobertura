@@ -1,0 +1,4 @@
+Primeira versão de teste da Cobertura.
+• 3.000 enigmas em três dificuldades: Bairro, Centro e Metrópole.
+• Aulas dentro do jogo, desafio do dia e dicas que explicam o porquê.
+Conte o que achou: em que nível parou e o que não ficou claro?
